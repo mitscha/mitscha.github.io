@@ -18,26 +18,6 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e1116;
-    --surface: #161b22;
-    --surface-hover: #1f2631;
-    --ink: #f0f3f7;
-    --body: #c5ccd6;
-    --muted: #8b949e;
-    --border: #252c37;
-    --border-strong: #394454;
-    --accent: #6ea8fe;
-    --accent-hover: #99c2ff;
-    --badge-bg: rgba(110, 168, 254, 0.13);
-    --badge-ink: #8cb9ff;
-    --badge-border: rgba(110, 168, 254, 0.28);
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-    color-scheme: dark;
-  }
-}
-
 :root[data-theme="dark"] {
   --bg: #0e1116;
   --surface: #161b22;
@@ -143,15 +123,6 @@ a:hover {
 
 :root[data-theme="dark"] .icon-moon {
   display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .icon-sun {
-    display: block;
-  }
-  :root:not([data-theme="light"]) .icon-moon {
-    display: none;
-  }
 }
 
 /* Hero / About */

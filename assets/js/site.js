@@ -1,5 +1,5 @@
 (() => {
-  // 1. Theme toggle (respects OS preference until manually toggled)
+  // 1. Theme toggle (defaults to light unless user toggles to dark)
   const root = document.documentElement;
   const savedTheme = localStorage.getItem("theme");
   if (savedTheme === "light" || savedTheme === "dark") {
@@ -9,9 +9,7 @@
   const themeBtn = document.getElementById("theme-toggle");
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
-      const current = root.getAttribute("data-theme");
-      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const isDark = current ? current === "dark" : systemDark;
+      const isDark = root.getAttribute("data-theme") === "dark";
       const next = isDark ? "light" : "dark";
       root.setAttribute("data-theme", next);
       localStorage.setItem("theme", next);
