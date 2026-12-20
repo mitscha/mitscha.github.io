@@ -1,5439 +1,1462 @@
 <!DOCTYPE html>
-<html>
-
-  <head>
+<html lang="en">
+<head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width initial-scale=1" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Michael Tschannen</title>
-  <meta name="description" content="">
-
-  <link rel="shortcut icon" href="https://mitscha.github.io/assets/img/favicon.ico">
-
-  <link rel="stylesheet" href="https://mitscha.github.io/assets/css/main.css">
-  <link rel="canonical" href="https://mitscha.github.io/">
+  <meta name="description" content="Personal website of Michael Tschannen, Research Scientist at Google DeepMind Zurich.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
 </head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+    </header>
 
+    <main>
+      <section class="hero" aria-label="About">
+        <div class="hero-photo-wrap">
+          <img class="hero-photo" src="assets/img/michael.jpg" alt="Michael Tschannen" width="152" height="152">
+        </div>
+        <div class="hero-body">
+          <h1 class="hero-title">Michael Tschannen</h1>
+          <p class="hero-subtitle">Research Scientist · Google DeepMind, Zurich</p>
+          <div class="social-links">
+          <a class="social-link" href="https://scholar.google.com/citations?user=TSj_8nYAAAAJ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 14.18L5 13.36V17c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.64l-7 3.82z"/></svg><span>Scholar</span></a>
+          <a class="social-link" href="https://github.com/mitscha" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg><span>GitHub</span></a>
+          <a class="social-link" href="https://www.linkedin.com/in/michael-tschannen-31119094" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 9h4v12H3V9zm7 0h3.83v1.64h.05c.53-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.67 4.8 6.14V21h-4v-5.58c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94V21h-4V9z"/></svg><span>LinkedIn</span></a>
+          <a class="social-link" href="https://bsky.app/profile/mtschannen.bsky.social" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.62 3.87C8.24 5.84 11.05 9.83 12 11.8c.95-1.97 3.76-5.96 6.38-7.93 1.84-1.38 4.82-2.45 4.82.95 0 .68-.39 5.71-.62 6.53-.8 2.84-3.71 3.56-6.31 3.12 4.53.77 5.68 3.32 3.19 5.87-4.72 4.84-6.78-1.21-7.31-2.76-.1-.28-.14-.41-.15-.3-.01-.11-.05.02-.15.3-.53 1.55-2.59 7.6-7.31 2.76-2.49-2.55-1.34-5.1 3.19-5.87-2.6.44-5.51-.28-6.31-3.12-.23-.82-.62-5.85-.62-6.53 0-3.4 2.98-2.33 4.82-.95z"/></svg><span>Bluesky</span></a>
+          <a class="social-link" href="https://x.com/mtschannen" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a>
+          <button type="button" class="social-link" id="email-btn" data-e="bW9jLmxpYW1nQG5lbm5haGNzdC5pbQ==" title="Click to reveal and copy email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="email-label">Email</span></button>
+          </div>
+          <div class="bio">
+          <p>I&#x27;m a researcher at Google DeepMind Zurich (formerly Google Brain) currently working on Gemini pretraining. My research background is in multimodal learning, computer vision, and generative models. I co-led the development of SigLIP 2 and Gemma 4 12B (aka encoder-free Gemma), and contributed to Gemini 2.5+, PaliGemma 1 &amp; 2, PaLI-X and ViT-22B.</p>
+          <p>Before that I was working on computer vision R&amp;D at Apple Zurich for two years, and spent a year as a postdoc at Google Research Zurich (Brain Team). I completed my PhD at ETH Zurich under the supervision of Prof. Helmut Bölcskei in late 2018. Prior to that I obtained a MSc (with distinction) from ETH Zurich and a BSc from EPFL, both in Electrical Engineering and Information Technology.</p>
+          </div>
+        </div>
+      </section>
 
-  <body>
+      <section class="publications" id="publications" aria-labelledby="publications-heading">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 class="section-title" id="publications-heading">Publications</h2>
+            <span class="scholar-note">Full list on <a href="https://scholar.google.com/citations?user=TSj_8nYAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> &middot; * equal contribution</span>
+          </div>
+          <div class="filter-control" role="group" aria-label="Filter publications">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
+              All<span class="filter-count">56</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="selected" aria-pressed="false">
+              Selected<span class="filter-count">5</span>
+            </button>
+          </div>
+        </div>
 
-    <header class="site-header">
-
-  <div class="wrapper">
-
-
-
-    <nav class="site-nav">
-      <input type="checkbox" id="nav-trigger" class="nav-trigger" />
-        <label for="nav-trigger">
-          <span class="menu-icon">
-            <svg viewBox="0 0 18 15" width="18px" height="15px">
-              <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
-              <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
-              <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
-            </svg>
-          </span>
-        </label>
-
-      <div class="trigger">
-        <!-- About -->
-        <a class="page-link" href="https://mitscha.github.io/">About</a>
-        <a class="page-link" href="#news">News</a>
-        <a class="page-link" href="#pubs">Publications</a>
-
-        <!-- Pages -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        <!-- CV link -->
-        <!-- <a class="page-link" href="https://mitscha.github.io/assets/pdf/CV.pdf">vitae</a> -->
-
+      <div class="year-group" data-year="2026">
+        <h3 class="year-label">2026</h3>
+        <ul class="pub-list">
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2610.31642" target="_blank" rel="noopener noreferrer">A Fix for Softmax and Cross-Entropy</a></div>
+            <div class="pub-authors">Jonathan T. Barron, Dan Gnanapragasam, <span class="author-me">Michael Tschannen</span></div>
+            <div class="pub-meta">
+              <span class="pub-venue">arXiv:2610.31642, 2026</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2610.31642" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-0">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-0" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@article{barron2026fix,
+  title = {A Fix for Softmax and Cross-Entropy},
+  author = {Barron, Jonathan T. and Gnanapragasam, Dan and Tschannen, Michael},
+  journal = {arXiv:2610.31642},
+  year = {2026},
+  month = {October},
+  url = {https://arxiv.org/abs/2610.31642}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2607.02770" target="_blank" rel="noopener noreferrer">Gemma 4 Technical Report</a></div>
+            <div class="pub-authors">Gemma Team (incl. <span class="author-me">Michael Tschannen</span>)</div>
+            <div class="pub-meta">
+              <span class="pub-venue">arXiv:2607.02770, 2026</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2607.02770" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-1">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-1" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@article{gemma2026gemma4,
+  title = {Gemma 4 Technical Report},
+  author = {{Gemma Team}},
+  journal = {arXiv:2607.02770},
+  year = {2026},
+  month = {July},
+  url = {https://arxiv.org/abs/2607.02770}
+}</pre>
+            </div>
+          </li>
+        </ul>
       </div>
-    </nav>
+      <div class="year-group" data-year="2025">
+        <h3 class="year-label">2025</h3>
+        <ul class="pub-list">
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2503.14259" target="_blank" rel="noopener noreferrer">Quantization-Free Autoregressive Action Transformer</a></div>
+            <div class="pub-authors">Ziyad Sheebaelhamd, <span class="author-me">Michael Tschannen</span>, Michael Muehlebach, Claire Vernade</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Advances in Neural Information Processing Systems (NeurIPS), 2025</span>
+              <span class="pub-award">Spotlight</span>
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2503.14259" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-2">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-2" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{sheebaelhamd2025qfat,
+  title = {Quantization-Free Autoregressive Action Transformer},
+  author = {Sheebaelhamd, Ziyad and Tschannen, Michael and Muehlebach, Michael and Vernade, Claire},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2025},
+  month = {December},
+  url = {https://arxiv.org/abs/2503.14259}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2507.06261" target="_blank" rel="noopener noreferrer">Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities</a></div>
+            <div class="pub-authors">Gemini Team (incl. <span class="author-me">Michael Tschannen</span>)</div>
+            <div class="pub-meta">
+              <span class="pub-venue">arXiv:2507.06261, 2025</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2507.06261" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-3">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-3" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@article{gemini2025gemini25,
+  title = {Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities},
+  author = {{Gemini Team}},
+  journal = {arXiv:2507.06261},
+  year = {2025},
+  month = {July},
+  url = {https://arxiv.org/abs/2507.06261}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2412.15129" target="_blank" rel="noopener noreferrer">Jet: A Modern Transformer-Based Normalizing Flow</a></div>
+            <div class="pub-authors">Alexander Kolesnikov*, André Susano Pinto*, <span class="author-me">Michael Tschannen*</span></div>
+            <div class="pub-meta">
+              <span class="pub-venue">Transactions on Machine Learning Research (TMLR), 2025</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2412.15129" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-4">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-4" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@article{kolesnikov2025jet,
+  title = {Jet: A Modern Transformer-Based Normalizing Flow},
+  author = {Kolesnikov, Alexander and Susano Pinto, Andr{\&#x27;e} and Tschannen, Michael},
+  journal = {Transactions on Machine Learning Research (TMLR)},
+  year = {2025},
+  month = {May},
+  url = {https://arxiv.org/abs/2412.15129}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="true">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2411.19722" target="_blank" rel="noopener noreferrer">JetFormer: An Autoregressive Generative Model of Raw Images and Text</a></div>
+            <div class="pub-authors"><span class="author-me">Michael Tschannen*</span>, André Susano Pinto*, Alexander Kolesnikov*</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. International Conference on Learning Representations (ICLR), 2025</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2411.19722" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-5">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-5" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{tschannen2025jetformer,
+  title = {JetFormer: An Autoregressive Generative Model of Raw Images and Text},
+  author = {Tschannen, Michael and Susano Pinto, Andr{\&#x27;e} and Kolesnikov, Alexander},
+  booktitle = {Proc. International Conference on Learning Representations (ICLR)},
+  year = {2025},
+  month = {May},
+  url = {https://arxiv.org/abs/2411.19722}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="true">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2502.14786" target="_blank" rel="noopener noreferrer">SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features</a></div>
+            <div class="pub-authors"><span class="author-me">Michael Tschannen</span>, Alexey Gritsenko, Xiao Wang, Muhammad Ferjad Naeem, Ibrahim Alabdulmohsin, Nikhil Parthasarathy, Talfan Evans, Lucas Beyer, Ye Xia, Basil Mustafa, Olivier J. Hénaff, Jeremiah Harmsen, Andreas Steiner, Xiaohua Zhai</div>
+            <div class="pub-meta">
+              <span class="pub-venue">arXiv:2502.14786, 2025</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2502.14786" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-6">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-6" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@article{tschannen2025siglip2,
+  title = {SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features},
+  author = {Tschannen, Michael and Gritsenko, Alexey and Wang, Xiao and Naeem, Muhammad Ferjad and Alabdulmohsin, Ibrahim and Parthasarathy, Nikhil and Evans, Talfan and Beyer, Lucas and Xia, Ye and Mustafa, Basil and H{\&#x27;e}naff, Olivier J. and Harmsen, Jeremiah and Steiner, Andreas and Zhai, Xiaohua},
+  journal = {arXiv:2502.14786},
+  year = {2025},
+  month = {February},
+  url = {https://arxiv.org/abs/2502.14786}
+}</pre>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="year-group" data-year="2024">
+        <h3 class="year-label">2024</h3>
+        <ul class="pub-list">
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2412.03555" target="_blank" rel="noopener noreferrer">PaliGemma 2: A Family of Versatile VLMs for Transfer</a></div>
+            <div class="pub-authors"><span class="authors-short">Andreas Steiner, André Susano Pinto, <span class="author-me">Michael Tschannen</span>, …, Xiaohua Zhai <button type="button" class="author-expand-btn">(18 authors)</button></span><span class="authors-full" hidden>Andreas Steiner, André Susano Pinto, <span class="author-me">Michael Tschannen</span>, Daniel Keysers, Xiao Wang, Yonatan Bitton, Alexey Gritsenko, Matthias Minderer, Anthony Sherbondy, Shangbang Long, Siyang Qin, Reeve Ingle, Emanuele Bugliarello, Sahar Kazemzadeh, Thomas Mesnard, Ibrahim Alabdulmohsin, Lucas Beyer, Xiaohua Zhai</span></div>
+            <div class="pub-meta">
+              <span class="pub-venue">arXiv:2412.03555, 2024</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2412.03555" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-7">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-7" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@article{steiner2024paligemma2,
+  title = {PaliGemma 2: A Family of Versatile VLMs for Transfer},
+  author = {Steiner, Andreas and Susano Pinto, Andr{\&#x27;e} and Tschannen, Michael and Keysers, Daniel and Wang, Xiao and Bitton, Yonatan and Gritsenko, Alexey and Minderer, Matthias and Sherbondy, Anthony and Long, Shangbang and Qin, Siyang and Ingle, Reeve and Bugliarello, Emanuele and Kazemzadeh, Sahar and Mesnard, Thomas and Alabdulmohsin, Ibrahim and Beyer, Lucas and Zhai, Xiaohua},
+  journal = {arXiv:2412.03555},
+  year = {2024},
+  month = {December},
+  url = {https://arxiv.org/abs/2412.03555}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2403.19596" target="_blank" rel="noopener noreferrer">LocCa: Visual Pretraining with Location-aware Captioners</a></div>
+            <div class="pub-authors">Bo Wan, <span class="author-me">Michael Tschannen</span>, Yongqin Xian, Filip Pavetic, Ibrahim Alabdulmohsin, Xiao Wang, André Susano Pinto, Andreas Steiner, Lucas Beyer, Xiaohua Zhai</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Advances in Neural Information Processing Systems (NeurIPS), 2024</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2403.19596" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-8">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-8" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{wan2024locca,
+  title = {LocCa: Visual Pretraining with Location-aware Captioners},
+  author = {Wan, Bo and Tschannen, Michael and Xian, Yongqin and Pavetic, Filip and Alabdulmohsin, Ibrahim and Wang, Xiao and Pinto, Andr{\&#x27;e} Susano and Steiner, Andreas and Beyer, Lucas and Zhai, Xiaohua},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2024},
+  month = {December},
+  url = {https://arxiv.org/abs/2403.19596}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2312.02116" target="_blank" rel="noopener noreferrer">GIVT: Generative Infinite-Vocabulary Transformers</a></div>
+            <div class="pub-authors"><span class="author-me">Michael Tschannen</span>, Cian Eastwood, Fabian Mentzer</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. European Conference on Computer Vision (ECCV), 2024</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2312.02116" target="_blank" rel="noopener noreferrer">arXiv</a><a class="pill" href="https://github.com/google-research/big_vision/blob/main/big_vision/configs/proj/givt/README.md" target="_blank" rel="noopener noreferrer">Code</a><a class="pill" href="https://colab.research.google.com/github/google-research/big_vision/blob/main/big_vision/configs/proj/givt/givt_demo_colab.ipynb" target="_blank" rel="noopener noreferrer">Colab</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-9">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-9" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{tschannen2024givt,
+  title = {GIVT: Generative Infinite-Vocabulary Transformers},
+  author = {Tschannen, Michael and Eastwood, Cian and Mentzer, Fabian},
+  booktitle = {Proc. European Conference on Computer Vision (ECCV)},
+  year = {2024},
+  month = {October},
+  url = {https://arxiv.org/abs/2312.02116}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2407.07726" target="_blank" rel="noopener noreferrer">PaliGemma: A versatile 3B VLM for transfer</a></div>
+            <div class="pub-authors"><span class="authors-short">Lucas Beyer, Andreas Steiner, André Susano Pinto, …, <span class="author-me">Michael Tschannen</span>, …, Xiaohua Zhai <button type="button" class="author-expand-btn">(35 authors)</button></span><span class="authors-full" hidden>Lucas Beyer, Andreas Steiner, André Susano Pinto, Alexander Kolesnikov, Xiao Wang, Daniel Salz, Maxim Neumann, Ibrahim Alabdulmohsin, <span class="author-me">Michael Tschannen</span>, Emanuele Bugliarello, Thomas Unterthiner, Daniel Keysers, Skanda Koppula, Fangyu Liu, Adam Grycner, Alexey Gritsenko, Neil Houlsby, Manoj Kumar, Keran Rong, Julian Eisenschlos, Rishabh Kabra, Matthias Bauer, Matko Bošnjak, Xi Chen, Matthias Minderer, Paul Voigtlaender, Ioana Bica, Ivana Balazevic, Joan Puigcerver, Pinelopi Papalampidi, Olivier Henaff, Xi Xiong, Radu Soricut, Jeremiah Harmsen, Xiaohua Zhai</span></div>
+            <div class="pub-meta">
+              <span class="pub-venue">arXiv:2407.07726, 2024</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2407.07726" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-10">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-10" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@article{beyer2024paligemma,
+  title = {PaliGemma: A versatile 3B VLM for transfer},
+  author = {Beyer, Lucas and Steiner, Andreas and Susano Pinto, Andr{\&#x27;e} and Kolesnikov, Alexander and Wang, Xiao and Salz, Daniel and Neumann, Maxim and Alabdulmohsin, Ibrahim and Tschannen, Michael and Bugliarello, Emanuele and Unterthiner, Thomas and Keysers, Daniel and Koppula, Skanda and Liu, Fangyu and Grycner, Adam and Gritsenko, Alexey and Houlsby, Neil and Kumar, Manoj and Rong, Keran and Eisenschlos, Julian and Kabra, Rishabh and Bauer, Matthias and Bo{\v{s}}njak, Matko and Chen, Xi and Minderer, Matthias and Voigtlaender, Paul and Bica, Ioana and Balazevic, Ivana and Puigcerver, Joan and Papalampidi, Pinelopi and Henaff, Olivier and Xiong, Xi and Soricut, Radu and Harmsen, Jeremiah and Zhai, Xiaohua},
+  journal = {arXiv:2407.07726},
+  year = {2024},
+  month = {July},
+  url = {https://arxiv.org/abs/2407.07726}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2305.18565" target="_blank" rel="noopener noreferrer">PaLI-X: On scaling up a multilingual vision and language model</a></div>
+            <div class="pub-authors"><span class="authors-short">Xi Chen, Josip Djolonga, Piotr Padlewski, …, <span class="author-me">Michael Tschannen</span>, …, Radu Soricut <button type="button" class="author-expand-btn">(43 authors)</button></span><span class="authors-full" hidden>Xi Chen, Josip Djolonga, Piotr Padlewski, Basil Mustafa, Soravit Changpinyo, Jialin Wu, Carlos Riquelme Ruiz, Sebastian Goodman, Xiao Wang, Yi Tay, Siamak Shakeri, Mostafa Dehghani, Daniel Salz, Mario Lucic, <span class="author-me">Michael Tschannen</span>, Arsha Nagrani, Hexiang Hu, Mandar Joshi, Bo Pang, Ceslee Montgomery, Paulina Pietrzyk, Marvin Ritter, A. J. Piergiovanni, Matthias Minderer, Filip Pavetic, Austin Waters, Gang Li, Ibrahim Alabdulmohsin, Lucas Beyer, Julien Amelot, Kenton Lee, Andreas Peter Steiner, Yang Li, Daniel Keysers, Anurag Arnab, Yuanzhong Xu, Keran Rong, Alexander Kolesnikov, Mojtaba Seyedhosseini, Anelia Angelova, Xiaohua Zhai, Neil Houlsby, Radu Soricut</span></div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2024</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2305.18565" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-11">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-11" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{chen2024pali,
+  title = {PaLI-X: On scaling up a multilingual vision and language model},
+  author = {Xi Chen and Josip Djolonga and Piotr Padlewski and Basil Mustafa and Soravit Changpinyo and Jialin Wu and Carlos Riquelme Ruiz and Sebastian Goodman and Xiao Wang and Yi Tay and Siamak Shakeri and Mostafa Dehghani and Daniel Salz and Mario Lucic and Michael Tschannen and Arsha Nagrani and Hexiang Hu and Mandar Joshi and Bo Pang and Ceslee Montgomery and Paulina Pietrzyk and Marvin Ritter and A. J. Piergiovanni and Matthias Minderer and Filip Pavetic and Austin Waters and Gang Li and Ibrahim Alabdulmohsin and Lucas Beyer and Julien Amelot and Kenton Lee and Andreas Peter Steiner and Yang Li and Daniel Keysers and Anurag Arnab and Yuanzhong Xu and Keran Rong and Alexander Kolesnikov and Mojtaba Seyedhosseini and Anelia Angelova and Xiaohua Zhai and Neil Houlsby and Radu Soricut},
+  booktitle = {Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year = {2024},
+  month = {June},
+  url = {https://arxiv.org/abs/2305.18565}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="true">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2309.15505" target="_blank" rel="noopener noreferrer">Finite scalar quantization: VQ-VAE made simple</a></div>
+            <div class="pub-authors">Fabian Mentzer, David Minnen, Eirikur Agustsson, <span class="author-me">Michael Tschannen</span></div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. International Conference on Learning Representations (ICLR), 2024</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2309.15505" target="_blank" rel="noopener noreferrer">arXiv</a><a class="pill" href="https://github.com/google-research/google-research/tree/master/fsq" target="_blank" rel="noopener noreferrer">Colab</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-12">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-12" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{mentzer2023finite,
+  title = {Finite scalar quantization: VQ-VAE made simple},
+  author = {Mentzer, Fabian and Minnen, David and Agustsson, Eirikur and Tschannen, Michael},
+  booktitle = {Proc. International Conference on Learning Representations (ICLR)},
+  year = {2024},
+  month = {May},
+  url = {https://arxiv.org/abs/2309.15505}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2401.01974" target="_blank" rel="noopener noreferrer">Towards truly zero-shot compositional visual reasoning with LLMs as programmers</a></div>
+            <div class="pub-authors">Aleksandar Stanić, Sergi Caelles, <span class="author-me">Michael Tschannen</span></div>
+            <div class="pub-meta">
+              <span class="pub-venue">Transactions on Machine Learning Research (TMLR), 2024</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2401.01974" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-13">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-13" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@article{stanic2024towards,
+  title = {Towards truly zero-shot compositional visual reasoning with LLMs as programmers},
+  author = {Stani{\&#x27;c}, Aleksandar and Caelles, Sergi and Tschannen, Michael},
+  journal = {Transactions on Machine Learning Research (TMLR)},
+  year = {2024},
+  month = {May},
+  url = {https://arxiv.org/abs/2401.01974}
+}</pre>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="year-group" data-year="2023">
+        <h3 class="year-label">2023</h3>
+        <ul class="pub-list">
+          <li class="pub-item" data-selected="true">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2306.07915" target="_blank" rel="noopener noreferrer">Image captioners are scalable vision learners too</a></div>
+            <div class="pub-authors"><span class="author-me">Michael Tschannen</span>, Manoj Kumar, Andreas Steiner, Xiaohua Zhai, Neil Houlsby, Lucas Beyer</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Advances in Neural Information Processing Systems (NeurIPS), 2023</span>
+              <span class="pub-award">Oral</span>
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2306.07915" target="_blank" rel="noopener noreferrer">arXiv</a><a class="pill" href="https://github.com/google-research/big_vision/blob/main/big_vision/configs/proj/cappa/README.md" target="_blank" rel="noopener noreferrer">Code</a><a class="pill" href="https://neurips.cc/virtual/2023/oral/73871" target="_blank" rel="noopener noreferrer">Talk</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-14">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-14" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{tschannen2024image,
+  title = {Image captioners are scalable vision learners too},
+  author = {Tschannen, Michael and Kumar, Manoj and Steiner, Andreas and Zhai, Xiaohua and Houlsby, Neil and Beyer, Lucas},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2023},
+  month = {December},
+  url = {https://arxiv.org/abs/2306.07915}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2304.07313" target="_blank" rel="noopener noreferrer">M2T: Masking transformers twice for faster decoding</a></div>
+            <div class="pub-authors">Fabian Mentzer, Eirikur Agustsson, <span class="author-me">Michael Tschannen</span></div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. IEEE International Conference on Computer Vision (ICCV), 2023</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2304.07313" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-15">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-15" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{mentzer2023m2t,
+  title = {M2T: Masking transformers twice for faster decoding},
+  author = {Mentzer, Fabian and Agustsson, Eirikur and Tschannen, Michael},
+  booktitle = {Proc. IEEE International Conference on Computer Vision (ICCV)},
+  year = {2023},
+  month = {September},
+  url = {https://arxiv.org/abs/2304.07313}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2302.05442" target="_blank" rel="noopener noreferrer">Scaling vision transformers to 22 billion parameters</a></div>
+            <div class="pub-authors"><span class="authors-short">Mostafa Dehghani, Josip Djolonga, Basil Mustafa, …, <span class="author-me">Michael Tschannen</span>, …, Neil Houlsby <button type="button" class="author-expand-btn">(42 authors)</button></span><span class="authors-full" hidden>Mostafa Dehghani, Josip Djolonga, Basil Mustafa, Piotr Padlewski, Jonathan Heek, Justin Gilmer, Andreas Peter Steiner, Mathilde Caron, Robert Geirhos, Ibrahim Alabdulmohsin, Rodolphe Jenatton, Lucas Beyer, <span class="author-me">Michael Tschannen</span>, Anurag Arnab, Xiao Wang, Carlos Riquelme Ruiz, Matthias Minderer, Joan Puigcerver, Utku Evci, Manoj Kumar, Sjoerd van Steenkiste, Gamaleldin Fathy Elsayed, Aravindh Mahendran, Fisher Yu, Avital Oliver, Fantine Huot, Jasmijn Bastings, Mark Collier, Alexey A. Gritsenko, Vighnesh Birodkar, Cristina Nader Vasconcelos, Yi Tay, Thomas Mensink, Alexander Kolesnikov, Filip Pavetic, Dustin Tran, Thomas Kipf, Mario Lucic, Xiaohua Zhai, Daniel Keysers, Jeremiah J. Harmsen, Neil Houlsby</span></div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. International Conference on Machine Learning (ICML), 2023</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2302.05442" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-16">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-16" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{dehghani2023scaling,
+  title = {Scaling vision transformers to 22 billion parameters},
+  author = {Mostafa Dehghani and Josip Djolonga and Basil Mustafa and Piotr Padlewski and Jonathan Heek and Justin Gilmer and Andreas Peter Steiner and Mathilde Caron and Robert Geirhos and Ibrahim Alabdulmohsin and Rodolphe Jenatton and Lucas Beyer and Michael Tschannen and Anurag Arnab and Xiao Wang and Carlos Riquelme Ruiz and Matthias Minderer and Joan Puigcerver and Utku Evci and Manoj Kumar and Sjoerd van Steenkiste and Gamaleldin Fathy Elsayed and Aravindh Mahendran and Fisher Yu and Avital Oliver and Fantine Huot and Jasmijn Bastings and Mark Collier and Alexey A. Gritsenko and Vighnesh Birodkar and Cristina Nader Vasconcelos and Yi Tay and Thomas Mensink and Alexander Kolesnikov and Filip Pavetic and Dustin Tran and Thomas Kipf and Mario Lucic and Xiaohua Zhai and Daniel Keysers and Jeremiah J. Harmsen and Neil Houlsby},
+  booktitle = {Proc. International Conference on Machine Learning (ICML)},
+  year = {2023},
+  month = {July},
+  url = {https://arxiv.org/abs/2302.05442}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2212.08045" target="_blank" rel="noopener noreferrer">CLIPPO: Image-and-Language Understanding from Pixels Only</a></div>
+            <div class="pub-authors"><span class="author-me">Michael Tschannen</span>, Basil Mustafa, Neil Houlsby</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2023</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2212.08045" target="_blank" rel="noopener noreferrer">arXiv</a><a class="pill" href="https://github.com/google-research/big_vision/blob/main/big_vision/configs/proj/clippo/README.md" target="_blank" rel="noopener noreferrer">Code</a><a class="pill" href="https://colab.research.google.com/github/google-research/big_vision/blob/main/big_vision/configs/proj/clippo/clippo_colab.ipynb" target="_blank" rel="noopener noreferrer">Colab</a><a class="pill" href="https://www.youtube.com/watch?v=rUwY4IvfLmQ" target="_blank" rel="noopener noreferrer">Talk</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-17">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-17" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{tschannen2022image,
+  title = {CLIPPO: Image-and-Language Understanding from Pixels Only},
+  author = {Tschannen, Michael and Mustafa, Basil and Houlsby, Neil},
+  booktitle = {Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year = {2023},
+  month = {June},
+  url = {https://arxiv.org/abs/2212.08045}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2212.08013" target="_blank" rel="noopener noreferrer">FlexiViT: One Model for All Patch Sizes</a></div>
+            <div class="pub-authors">Lucas Beyer, Pavel Izmailov, Alexander Kolesnikov, Mathilde Caron, Simon Kornblith, Xiaohua Zhai, Matthias Minderer, <span class="author-me">Michael Tschannen</span>, Ibrahim Alabdulmohsin, Filip Pavetic</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2023</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2212.08013" target="_blank" rel="noopener noreferrer">arXiv</a><a class="pill" href="https://github.com/google-research/big_vision/blob/main/big_vision/configs/proj/flexivit/README.md" target="_blank" rel="noopener noreferrer">Code</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-18">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-18" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{beyer2022flexivit,
+  title = {FlexiViT: One Model for All Patch Sizes},
+  author = {Beyer, Lucas and Izmailov, Pavel and Kolesnikov, Alexander and Caron, Mathilde and Kornblith, Simon and Zhai, Xiaohua and Minderer, Matthias and Tschannen, Michael and Alabdulmohsin, Ibrahim and Pavetic, Filip},
+  booktitle = {Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year = {2023},
+  month = {June},
+  url = {https://arxiv.org/abs/2212.08013}
+}</pre>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="year-group" data-year="2022">
+        <h3 class="year-label">2022</h3>
+        <ul class="pub-list">
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2203.15401" target="_blank" rel="noopener noreferrer">Neural Face Video Compression using Multiple Views</a></div>
+            <div class="pub-authors">Anna Volokitin, Stefan Brugger, Ali Benlalah, Sebastian Martin, Brian Amberg, <span class="author-me">Michael Tschannen</span></div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. IEEE Conf. on Computer Vision and Pattern Recognition Workshops (CVPRW), 2022</span>
+              <span class="pub-award">CLIC Best Student Paper Award</span>
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2203.15401" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-19">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-19" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{volokitin2022neural,
+  title = {Neural Face Video Compression using Multiple Views},
+  author = {Volokitin, Anna and Brugger, Stefan and Benlalah, Ali and Martin, Sebastian and Amberg, Brian and Tschannen, Michael},
+  booktitle = {Proc. IEEE Conf. on Computer Vision and Pattern Recognition Workshops (CVPRW)},
+  year = {2022},
+  month = {June},
+  url = {https://arxiv.org/abs/2203.15401}
+}</pre>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="year-group" data-year="2021">
+        <h3 class="year-label">2021</h3>
+        <ul class="pub-list">
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2007.08558" target="_blank" rel="noopener noreferrer">On Robustness and Transferability of Convolutional Neural Networks</a></div>
+            <div class="pub-authors">Josip Djolonga*, Jessica Yung*, <span class="author-me">Michael Tschannen*</span>, Rob Romijnders, Lucas Beyer, Alexander Kolesnikov, Joan Puigcerver, Matthias Minderer, Alexander D&#x27;Amour, Dan Moldovan, Sylvan Gelly, Neil Houlsby, Xiaohua Zhai, Mario Lucic</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2021</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2007.08558" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-20">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-20" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{djolonga2020robustness,
+  title = {On Robustness and Transferability of Convolutional Neural Networks},
+  author = {Djolonga, Josip and Yung, Jessica and Tschannen, Michael and Romijnders, Rob and Beyer, Lucas and Kolesnikov, Alexander and Puigcerver, Joan and Minderer, Matthias and D&#x27;Amour, Alexander and Moldovan, Dan and Gelly, Sylvan and Houlsby, Neil and Zhai, Xiaohua and Lucic, Mario},
+  booktitle = {Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year = {2021},
+  month = {June},
+  url = {https://arxiv.org/abs/2007.08558}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2010.02808" target="_blank" rel="noopener noreferrer">Representation learning from videos in-the-wild: An object-centric approach</a></div>
+            <div class="pub-authors">Rob Romijnders, Aravindh Mahendran, <span class="author-me">Michael Tschannen</span>, Josip Djolonga, Marvin Ritter, Neil Houlsby, Mario Lucic</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. IEEE Winter Conference on Applications of Computer Vision (WACV), 2021</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2010.02808" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-21">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-21" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{romijnders2020representation,
+  title = {Representation learning from videos in-the-wild: An object-centric approach},
+  author = {Romijnders, Rob and Mahendran, Aravindh and Tschannen, Michael and Djolonga, Josip and Ritter, Marvin and Houlsby, Neil and Lucic, Mario},
+  booktitle = {Proc. IEEE Winter Conference on Applications of Computer Vision (WACV)},
+  year = {2021},
+  month = {January},
+  url = {https://arxiv.org/abs/2010.02808}
+}</pre>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="year-group" data-year="2020">
+        <h3 class="year-label">2020</h3>
+        <ul class="pub-list">
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2006.09965" target="_blank" rel="noopener noreferrer">High-Fidelity Generative Image Compression</a></div>
+            <div class="pub-authors">Fabian Mentzer, George Toderici, <span class="author-me">Michael Tschannen</span>, Eirikur Agustsson</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Advances in Neural Information Processing Systems (NeurIPS), 2020</span>
+              <span class="pub-award">Oral</span>
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2006.09965" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-22">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-22" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{mentzer2020high,
+  title = {High-Fidelity Generative Image Compression},
+  author = {Mentzer, Fabian and Toderici, George and Tschannen, Michael and Agustsson, Eirikur},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2020},
+  month = {September},
+  url = {https://arxiv.org/abs/2006.09965}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2002.08822" target="_blank" rel="noopener noreferrer">Automatic shortcut removal for self-supervised representation learning</a></div>
+            <div class="pub-authors">Matthias Minderer, Olivier Bachem, Neil Houlsby, <span class="author-me">Michael Tschannen</span></div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. International Conference on Machine Learning (ICML), 2020</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2002.08822" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-23">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-23" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{minderer2020automatic,
+  title = {Automatic shortcut removal for self-supervised representation learning},
+  author = {Minderer, Matthias and Bachem, Olivier and Houlsby, Neil and Tschannen, Michael},
+  booktitle = {Proc. International Conference on Machine Learning (ICML)},
+  year = {2020},
+  month = {August},
+  url = {https://arxiv.org/abs/2002.08822}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2002.02886" target="_blank" rel="noopener noreferrer">Weakly-supervised disentanglement without compromises</a></div>
+            <div class="pub-authors">Francesco Locatello, Ben Poole, Gunnar Rätsch, Bernhard Schölkopf, Olivier Bachem, <span class="author-me">Michael Tschannen</span></div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. International Conference on Machine Learning (ICML), 2020</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2002.02886" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-24">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-24" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{locatello2020weaklysupervised,
+  title = {Weakly-supervised disentanglement without compromises},
+  author = {Locatello, Francesco and Poole, Ben and R{\&quot;a}tsch, Gunnar and Sch{\&quot;o}lkopf, Bernhard and Bachem, Olivier and Tschannen, Michael},
+  booktitle = {Proc. International Conference on Machine Learning (ICML)},
+  year = {2020},
+  month = {August},
+  url = {https://arxiv.org/abs/2002.02886}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1912.02783" target="_blank" rel="noopener noreferrer">Self-supervised learning of video-induced visual invariances</a></div>
+            <div class="pub-authors"><span class="author-me">Michael Tschannen</span>, Josip Djolonga, Marvin Ritter, Aravindh Mahendran, Xiaohua Zhai, Neil Houlsby, Sylvain Gelly, Mario Lucic</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2020</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1912.02783" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-25">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-25" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{tschannen2019self,
+  title = {Self-supervised learning of video-induced visual invariances},
+  author = {Tschannen, Michael and Djolonga, Josip and Ritter, Marvin and Mahendran, Aravindh and Zhai, Xiaohua and Houlsby, Neil and Gelly, Sylvain and Lucic, Mario},
+  booktitle = {Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year = {2020},
+  month = {July},
+  url = {https://arxiv.org/abs/1912.02783}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/2003.10184" target="_blank" rel="noopener noreferrer">Learning better lossless image compression using lossy compression</a></div>
+            <div class="pub-authors">Fabian Mentzer, Luc Van Gool, <span class="author-me">Michael Tschannen</span></div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2020</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/2003.10184" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-26">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-26" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{mentzer2020learning,
+  title = {Learning better lossless image compression using lossy compression},
+  author = {Mentzer, Fabian and Van Gool, Luc and Tschannen, Michael},
+  booktitle = {Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year = {2020},
+  month = {June},
+  url = {https://arxiv.org/abs/2003.10184}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="true">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1907.13625" target="_blank" rel="noopener noreferrer">On mutual information maximization for representation learning</a></div>
+            <div class="pub-authors"><span class="author-me">Michael Tschannen*</span>, Josip Djolonga*, Paul K. Rubenstein, Sylvain Gelly, Mario Lucic</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. International Conference on Learning Representations (ICLR), 2020</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1907.13625" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-27">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-27" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{tschannen2018mutual,
+  title = {On mutual information maximization for representation learning},
+  author = {Tschannen, Michael and Djolonga, Josip and Rubenstein, Paul K. and Gelly, Sylvain and Lucic, Mario},
+  booktitle = {Proc. International Conference on Learning Representations (ICLR)},
+  year = {2020},
+  month = {April},
+  url = {https://arxiv.org/abs/1907.13625}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1905.01258" target="_blank" rel="noopener noreferrer">Disentangling factors of variation using few labels</a></div>
+            <div class="pub-authors">Francesco Locatello, <span class="author-me">Michael Tschannen</span>, Stefan Bauer, Gunnar Rätsch, Bernhard Schölkopf, Olivier Bachem</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. International Conference on Learning Representations (ICLR), 2020</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1905.01258" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-28">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-28" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{locatello2019disentangling,
+  title = {Disentangling factors of variation using few labels},
+  author = {Locatello, Francesco and Tschannen, Michael and Bauer, Stefan and R{\&quot;a}tsch, Gunnar and Sch{\&quot;o}lkopf, Bernhard and Bachem, Olivier},
+  booktitle = {Proc. International Conference on Learning Representations (ICLR)},
+  year = {2020},
+  month = {April},
+  url = {https://arxiv.org/abs/1905.01258}
+}</pre>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="year-group" data-year="2019">
+        <h3 class="year-label">2019</h3>
+        <ul class="pub-list">
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1911.11357" target="_blank" rel="noopener noreferrer">Semantic bottleneck scene generation</a></div>
+            <div class="pub-authors">Samaneh Azadi, <span class="author-me">Michael Tschannen</span>, Eric Tzeng, Sylvain Gelly, Trevor Darrell, Mario Lucic</div>
+            <div class="pub-meta">
+              <span class="pub-venue">arXiv:1911.11357, 2019</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1911.11357" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-29">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-29" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@article{azadi2019semantic,
+  title = {Semantic bottleneck scene generation},
+  author = {Azadi, Samaneh and Tschannen, Michael and Tzeng, Eric and Gelly, Sylvain and Darrell, Trevor and Lucic, Mario},
+  journal = {arXiv:1911.11357},
+  year = {2019},
+  month = {November},
+  url = {https://arxiv.org/abs/1911.11357}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1910.04867" target="_blank" rel="noopener noreferrer">The visual task adaptation benchmark</a></div>
+            <div class="pub-authors"><span class="authors-short">Xiaohua Zhai, Joan Puigcerver, Alexander Kolesnikov, …, <span class="author-me">Michael Tschannen</span>, …, Neil Houlsby <button type="button" class="author-expand-btn">(17 authors)</button></span><span class="authors-full" hidden>Xiaohua Zhai, Joan Puigcerver, Alexander Kolesnikov, Pierre Ruyssen, Carlos Riquelme, Mario Lucic, Josip Djolonga, André Susano Pinto, Maxim Neumann, Alexey Dosovitskiy, Lucas Beyer, Olivier Bachem, <span class="author-me">Michael Tschannen</span>, Marcin Michalski, Olivier Bousquet, Sylvain Gelly, Neil Houlsby</span></div>
+            <div class="pub-meta">
+              <span class="pub-venue">arXiv:1910.04867, 2019</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1910.04867" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-30">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-30" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@article{zhai2019visual,
+  title = {The visual task adaptation benchmark},
+  author = {Zhai, Xiaohua and Puigcerver, Joan and Kolesnikov, Alexander and Ruyssen, Pierre and Riquelme, Carlos and Lucic, Mario and Djolonga, Josip and Pinto, Andr{\&#x27;e} Susano and Neumann, Maxim and Dosovitskiy, Alexey and Beyer, Lucas and Bachem, Olivier and Tschannen, Michael and Michalski, Marcin and Bousquet, Olivier and Gelly, Sylvain and Houlsby, Neil},
+  journal = {arXiv:1910.04867},
+  year = {2019},
+  month = {September},
+  url = {https://arxiv.org/abs/1910.04867}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1804.02958" target="_blank" rel="noopener noreferrer">Generative adversarial networks for extreme learned image compression</a></div>
+            <div class="pub-authors">Eirikur Agustsson*, <span class="author-me">Michael Tschannen*</span>, Fabian Mentzer*, Radu Timofte, Luc Van Gool</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. IEEE International Conference on Computer Vision (ICCV), 2019</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1804.02958" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-31">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-31" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{agustsson2018generative,
+  title = {Generative adversarial networks for extreme learned image compression},
+  author = {Agustsson, Eirikur and Tschannen, Michael and Mentzer, Fabian and Timofte, Radu and Van Gool, Luc},
+  booktitle = {Proc. IEEE International Conference on Computer Vision (ICCV)},
+  year = {2019},
+  month = {May},
+  url = {https://arxiv.org/abs/1804.02958}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1811.12817" target="_blank" rel="noopener noreferrer">Practical full resolution learned lossless image compression</a></div>
+            <div class="pub-authors">Fabian Mentzer, Eirikur Agustsson, <span class="author-me">Michael Tschannen</span>, Radu Timofte, Luc Van Gool</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2019</span>
+              <span class="pub-award">Oral</span>
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1811.12817" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-32">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-32" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{mentzer2018practical,
+  title = {Practical full resolution learned lossless image compression},
+  author = {Mentzer, Fabian and Agustsson, Eirikur and Tschannen, Michael and Timofte, Radu and Van Gool, Luc},
+  booktitle = {Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year = {2019},
+  month = {April},
+  url = {https://arxiv.org/abs/1811.12817}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1903.02271" target="_blank" rel="noopener noreferrer">High-fidelity image generation with fewer labels</a></div>
+            <div class="pub-authors">Mario Lucic*, <span class="author-me">Michael Tschannen*</span>, Marvin Ritter*, Xiaohua Zhai, Olivier Bachem, Sylvain Gelly</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. International Conference on Machine Learning (ICML), 2019</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1903.02271" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-33">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-33" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{lucic2019high,
+  title = {High-fidelity image generation with fewer labels},
+  author = {Lucic, Mario and Tschannen, Michael and Ritter, Marvin and Zhai, Xiaohua and Bachem, Olivier and Gelly, Sylvain},
+  booktitle = {Proc. International Conference on Machine Learning (ICML)},
+  year = {2019},
+  month = {March},
+  url = {https://arxiv.org/abs/1903.02271}
+}</pre>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="year-group" data-year="2018">
+        <h3 class="year-label">2018</h3>
+        <ul class="pub-list">
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1612.03450" target="_blank" rel="noopener noreferrer">Noisy subspace clustering via matching pursuits</a></div>
+            <div class="pub-authors"><span class="author-me">Michael Tschannen</span>, Helmut Bölcskei</div>
+            <div class="pub-meta">
+              <span class="pub-venue">IEEE Transactions on Information Theory, 2018</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1612.03450" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-34">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-34" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@article{tschannen2016noisy,
+  title = {Noisy subspace clustering via matching pursuits},
+  author = {Tschannen, Michael and B{\&quot;o}lcskei, Helmut},
+  journal = {IEEE Transactions on Information Theory},
+  volume = {64},
+  number = {6},
+  pages = {4081--4104},
+  year = {2018},
+  month = {December},
+  url = {https://arxiv.org/abs/1612.03450}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/322751/eth-25498.pdf" target="_blank" rel="noopener noreferrer">Unsupervised learning: Model-based clustering and learned compression</a></div>
+            <div class="pub-authors"><span class="author-me">Michael Tschannen</span></div>
+            <div class="pub-meta">
+              <span class="pub-venue">PhD thesis, ETH Zurich, 2018</span>
+              <span class="pub-award">ETH Medal (outstanding thesis award)</span>
+              <span class="pub-pills"><a class="pill" href="https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/322751/eth-25498.pdf" target="_blank" rel="noopener noreferrer">PDF</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-35">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-35" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@article{tschannen2018unsupervised,
+  title = {Unsupervised learning: Model-based clustering and learned compression},
+  author = {Tschannen, Michael},
+  journal = {PhD thesis, ETH Zurich},
+  year = {2018},
+  month = {December},
+  url = {https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/322751/eth-25498.pdf}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1812.05069" target="_blank" rel="noopener noreferrer">Recent advances in autoencoder-based representation learning</a></div>
+            <div class="pub-authors"><span class="author-me">Michael Tschannen</span>, Olivier Bachem, Mario Lucic</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Bayesian Deep Learning Workshop at NeurIPS 2018, 2018</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1812.05069" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-36">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-36" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@article{tschannen2018recent,
+  title = {Recent advances in autoencoder-based representation learning},
+  author = {Tschannen, Michael and Bachem, Olivier and Lucic, Mario},
+  journal = {Bayesian Deep Learning Workshop at NeurIPS 2018},
+  year = {2018},
+  month = {November},
+  url = {https://arxiv.org/abs/1812.05069}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1805.11057" target="_blank" rel="noopener noreferrer">Deep generative models for distribution-preserving lossy compression</a></div>
+            <div class="pub-authors"><span class="author-me">Michael Tschannen</span>, Eirikur Agustsson, Mario Lucic</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Advances in Neural Information Processing Systems (NeurIPS), 2018</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1805.11057" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-37">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-37" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{tschannen2018deep,
+  title = {Deep generative models for distribution-preserving lossy compression},
+  author = {Tschannen, Michael and Agustsson, Eirikur and Lucic, Mario},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2018},
+  month = {November},
+  url = {https://arxiv.org/abs/1805.11057}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="http://proceedings.mlr.press/v80/furlanello18a.html" target="_blank" rel="noopener noreferrer">Born-again neural networks</a></div>
+            <div class="pub-authors">Tommaso Furlanello, Zachary C. Lipton, <span class="author-me">Michael Tschannen</span>, Laurent Itti, Anima Anandkumar</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. International Conference on Machine Learning (ICML), 2018</span>
+              
+              <span class="pub-pills"><a class="pill" href="http://proceedings.mlr.press/v80/furlanello18a.html" target="_blank" rel="noopener noreferrer">Paper</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-38">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-38" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{furlanello2018born,
+  title = {Born-again neural networks},
+  author = {Furlanello, Tommaso and Lipton, Zachary C. and Tschannen, Michael and Itti, Laurent and Anandkumar, Anima},
+  booktitle = {Proc. International Conference on Machine Learning (ICML)},
+  pages = {1602--1611},
+  year = {2018},
+  month = {October},
+  url = {http://proceedings.mlr.press/v80/furlanello18a.html}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="http://proceedings.mlr.press/v80/tschannen18a.html" target="_blank" rel="noopener noreferrer">StrassenNets: Deep learning with a multiplication budget</a></div>
+            <div class="pub-authors"><span class="author-me">Michael Tschannen</span>, Aran Khanna, Anima Anandkumar</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. International Conference on Machine Learning (ICML), 2018</span>
+              <span class="pub-award">Long Oral</span>
+              <span class="pub-pills"><a class="pill" href="http://proceedings.mlr.press/v80/tschannen18a.html" target="_blank" rel="noopener noreferrer">Paper</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-39">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-39" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{tschannen2017strassennets,
+  title = {StrassenNets: Deep learning with a multiplication budget},
+  author = {Tschannen, Michael and Khanna, Aran and Anandkumar, Anima},
+  booktitle = {Proc. International Conference on Machine Learning (ICML)},
+  pages = {4992--5001},
+  year = {2018},
+  month = {October},
+  url = {http://proceedings.mlr.press/v80/tschannen18a.html}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1801.04260" target="_blank" rel="noopener noreferrer">Conditional probability models for deep image compression</a></div>
+            <div class="pub-authors">Fabian Mentzer, Eirikur Agustsson, <span class="author-me">Michael Tschannen</span>, Radu Timofte, Luc Van Gool</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2018</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1801.04260" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-40">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-40" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{mentzer2018conditional,
+  title = {Conditional probability models for deep image compression},
+  author = {Mentzer, Fabian and Agustsson, Eirikur and Tschannen, Michael and Timofte, Radu and Van Gool, Luc},
+  booktitle = {Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages = {4394--4402},
+  year = {2018},
+  month = {August},
+  url = {https://arxiv.org/abs/1801.04260}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1803.06131" target="_blank" rel="noopener noreferrer">Towards image understanding from deep compression without decoding</a></div>
+            <div class="pub-authors">Róbert Torfason, Fabian Mentzer, Eirikur Agustsson, <span class="author-me">Michael Tschannen</span>, Radu Timofte, Luc Van Gool</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. International Conference on Learning Representations (ICLR), 2018</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1803.06131" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-41">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-41" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{torfason2018towards,
+  title = {Towards image understanding from deep compression without decoding},
+  author = {Torfason, R{\&#x27;o}bert and Mentzer, Fabian and Agustsson, Eirikur and Tschannen, Michael and Timofte, Radu and Van Gool, Luc},
+  booktitle = {Proc. International Conference on Learning Representations (ICLR)},
+  year = {2018},
+  month = {July},
+  url = {https://arxiv.org/abs/1803.06131}
+}</pre>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="year-group" data-year="2017">
+        <h3 class="year-label">2017</h3>
+        <ul class="pub-list">
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1612.01103" target="_blank" rel="noopener noreferrer">Robust nonparametric nearest neighbor random process clustering</a></div>
+            <div class="pub-authors"><span class="author-me">Michael Tschannen</span>, Helmut Bölcskei</div>
+            <div class="pub-meta">
+              <span class="pub-venue">IEEE Transactions on Signal Processing, 2017</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1612.01103" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-42">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-42" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@article{tschannen2016robust,
+  title = {Robust nonparametric nearest neighbor random process clustering},
+  author = {Tschannen, Michael and B{\&quot;o}lcskei, Helmut},
+  journal = {IEEE Transactions on Signal Processing},
+  volume = {65},
+  number = {22},
+  pages = {6009--6023},
+  year = {2017},
+  month = {December},
+  url = {https://arxiv.org/abs/1612.01103}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://academic.oup.com/imaiai/article/6/3/246/3070510" target="_blank" rel="noopener noreferrer">Dimensionality-reduced subspace clustering</a></div>
+            <div class="pub-authors">Reinhard Heckel, <span class="author-me">Michael Tschannen</span>, Helmut Bölcskei</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Information and Inference: A Journal of the IMA, 2017</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://academic.oup.com/imaiai/article/6/3/246/3070510" target="_blank" rel="noopener noreferrer">Paper</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-43">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-43" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@article{heckel2015dimensionality,
+  title = {Dimensionality-reduced subspace clustering},
+  author = {Heckel, Reinhard and Tschannen, Michael and B{\&quot;o}lcskei, Helmut},
+  journal = {Information and Inference: A Journal of the IMA},
+  volume = {6},
+  number = {3},
+  pages = {246--283},
+  year = {2017},
+  month = {December},
+  url = {https://academic.oup.com/imaiai/article/6/3/246/3070510}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1702.06457" target="_blank" rel="noopener noreferrer">A unified optimization view on generalized matching pursuit and Frank-Wolfe</a></div>
+            <div class="pub-authors">Francesco Locatello, Rajiv Khanna*, <span class="author-me">Michael Tschannen*</span>, Martin Jaggi</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. International Conference on Artificial Intelligence and Statistics (AISTATS), 2017</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1702.06457" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-44">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-44" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{locatello2017unified,
+  title = {A unified optimization view on generalized matching pursuit and Frank-Wolfe},
+  author = {Locatello, Francesco and Khanna, Rajiv and Tschannen, Michael and Jaggi, Martin},
+  booktitle = {Proc. International Conference on Artificial Intelligence and Statistics (AISTATS)},
+  pages = {860--868},
+  year = {2017},
+  month = {November},
+  url = {https://arxiv.org/abs/1702.06457}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1705.11041" target="_blank" rel="noopener noreferrer">Greedy algorithms for cone constrained optimization with convergence guarantees</a></div>
+            <div class="pub-authors">Francesco Locatello, <span class="author-me">Michael Tschannen</span>, Gunnar Rätsch, Martin Jaggi</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Advances in Neural Information Processing Systems (NeurIPS), 2017</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1705.11041" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-45">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-45" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{locatello2017greedy,
+  title = {Greedy algorithms for cone constrained optimization with convergence guarantees},
+  author = {Locatello, Francesco and Tschannen, Michael and R{\&quot;a}tsch, Gunnar and Jaggi, Martin},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  pages = {773--784},
+  year = {2017},
+  month = {October},
+  url = {https://arxiv.org/abs/1705.11041}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1704.00648" target="_blank" rel="noopener noreferrer">Soft-to-hard vector quantization for end-to-end learning compressible representations</a></div>
+            <div class="pub-authors">Eirikur Agustsson, Fabian Mentzer, <span class="author-me">Michael Tschannen</span>, Lukas Cavigelli, Radu Timofte, Luca Benini, Luc Van Gool</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Advances in Neural Information Processing Systems (NeurIPS), 2017</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1704.00648" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-46">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-46" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{agustsson2017soft,
+  title = {Soft-to-hard vector quantization for end-to-end learning compressible representations},
+  author = {Agustsson, Eirikur and Mentzer, Fabian and Tschannen, Michael and Cavigelli, Lukas and Timofte, Radu and Benini, Luca and Van Gool, Luc},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  pages = {1141--1151},
+  year = {2017},
+  month = {October},
+  url = {https://arxiv.org/abs/1704.00648}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1710.06122" target="_blank" rel="noopener noreferrer">Convolutional recurrent neural networks for electrocardiogram classification</a></div>
+            <div class="pub-authors">Martin Zihlmann, Dmytro Perekrestenko, <span class="author-me">Michael Tschannen</span></div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. Computing in Cardiology (CinC), 2017</span>
+              <span class="pub-award">5th place, PhysioNet/CinC Challenge 2017</span>
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1710.06122" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-47">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-47" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{zihlmann2017convolutional,
+  title = {Convolutional recurrent neural networks for electrocardiogram classification},
+  author = {Zihlmann, Martin and Perekrestenko, Dmytro and Tschannen, Michael},
+  booktitle = {Proc. Computing in Cardiology (CinC)},
+  pages = {1--4},
+  year = {2017},
+  month = {September},
+  url = {https://arxiv.org/abs/1710.06122}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1609.07916" target="_blank" rel="noopener noreferrer">Deep structured features for semantic segmentation</a></div>
+            <div class="pub-authors"><span class="author-me">Michael Tschannen</span>, Lukas Cavigelli, Fabian Mentzer, Thomas Wiatowski, Luca Benini</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. European Signal Processing Conference (EUSIPCO), 2017</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1609.07916" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-48">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-48" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{tschannen2016deep,
+  title = {Deep structured features for semantic segmentation},
+  author = {Tschannen, Michael and Cavigelli, Lukas and Mentzer, Fabian and Wiatowski, Thomas and Benini, Luca},
+  booktitle = {Proc. European Signal Processing Conference (EUSIPCO)},
+  pages = {61--65},
+  year = {2017},
+  month = {August},
+  url = {https://arxiv.org/abs/1609.07916}
+}</pre>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="year-group" data-year="2016">
+        <h3 class="year-label">2016</h3>
+        <ul class="pub-list">
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="http://www.cinc.org/archives/2016/pdf/162-186.pdf" target="_blank" rel="noopener noreferrer">Heart sound classification using deep structured features</a></div>
+            <div class="pub-authors"><span class="author-me">Michael Tschannen</span>, Thomas Kramer, Gian Marti, Matthias Heinzmann, Thomas Wiatowski</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. Computing in Cardiology (CinC), 2016</span>
+              
+              <span class="pub-pills"><a class="pill" href="http://www.cinc.org/archives/2016/pdf/162-186.pdf" target="_blank" rel="noopener noreferrer">PDF</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-49">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-49" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{tschannen2016heart,
+  title = {Heart sound classification using deep structured features},
+  author = {Tschannen, Michael and Kramer, Thomas and Marti, Gian and Heinzmann, Matthias and Wiatowski, Thomas},
+  booktitle = {Proc. Computing in Cardiology (CinC)},
+  pages = {565--568},
+  year = {2016},
+  month = {September},
+  url = {http://www.cinc.org/archives/2016/pdf/162-186.pdf}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="http://www.sciencedirect.com/science/article/pii/S1361841516000232" target="_blank" rel="noopener noreferrer">Regression forest-based automatic estimation of the articular margin plane for shoulder prosthesis planning</a></div>
+            <div class="pub-authors"><span class="author-me">Michael Tschannen</span>, Lazaros Vlachopoulos, Christian Gerber, Gábor Székely, Philipp Fürnstahl</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Medical Image Analysis, 2016</span>
+              
+              <span class="pub-pills"><a class="pill" href="http://www.sciencedirect.com/science/article/pii/S1361841516000232" target="_blank" rel="noopener noreferrer">Paper</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-50">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-50" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@article{tschannen2015regression,
+  title = {Regression forest-based automatic estimation of the articular margin plane for shoulder prosthesis planning},
+  author = {Tschannen, Michael and Vlachopoulos, Lazaros and Gerber, Christian and Sz{\&#x27;e}kely, G{\&#x27;a}bor and F{\&quot;u}rnstahl, Philipp},
+  journal = {Medical Image Analysis},
+  volume = {31},
+  pages = {88--97},
+  year = {2016},
+  month = {July},
+  url = {http://www.sciencedirect.com/science/article/pii/S1361841516000232}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="http://jmlr.org/proceedings/papers/v48/wiatowski16.html" target="_blank" rel="noopener noreferrer">Discrete deep feature extraction: A theory and new architectures</a></div>
+            <div class="pub-authors">Thomas Wiatowski, <span class="author-me">Michael Tschannen</span>, Aleksandar Stanić, Philipp Grohs, Helmut Bölcskei</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. International Conference on Machine Learning (ICML), 2016</span>
+              
+              <span class="pub-pills"><a class="pill" href="http://jmlr.org/proceedings/papers/v48/wiatowski16.html" target="_blank" rel="noopener noreferrer">Paper</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-51">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-51" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{wiatowski2016discrete,
+  title = {Discrete deep feature extraction: A theory and new architectures},
+  author = {Wiatowski, Thomas and Tschannen, Michael and Stani{\&#x27;c}, Aleksandar and Grohs, Philipp and B{\&quot;o}lcskei, Helmut},
+  booktitle = {Proc. International Conference on Machine Learning (ICML)},
+  pages = {2149--2158},
+  year = {2016},
+  month = {June},
+  url = {http://jmlr.org/proceedings/papers/v48/wiatowski16.html}
+}</pre>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="year-group" data-year="2015">
+        <h3 class="year-label">2015</h3>
+        <ul class="pub-list">
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1504.05059" target="_blank" rel="noopener noreferrer">Nonparametric nearest neighbor random process clustering</a></div>
+            <div class="pub-authors"><span class="author-me">Michael Tschannen</span>, Helmut Bölcskei</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. IEEE International Symposium on Information Theory (ISIT), 2015</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1504.05059" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-52">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-52" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{tschannen2015nonparametric,
+  title = {Nonparametric nearest neighbor random process clustering},
+  author = {Tschannen, Michael and B{\&quot;o}lcskei, Helmut},
+  booktitle = {Proc. IEEE International Symposium on Information Theory (ISIT)},
+  pages = {1207--1211},
+  year = {2015},
+  month = {June},
+  url = {https://arxiv.org/abs/1504.05059}
+}</pre>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="year-group" data-year="2014">
+        <h3 class="year-label">2014</h3>
+        <ul class="pub-list">
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://arxiv.org/abs/1404.6818" target="_blank" rel="noopener noreferrer">Subspace clustering of dimensionality-reduced data</a></div>
+            <div class="pub-authors">Reinhard Heckel, <span class="author-me">Michael Tschannen</span>, Helmut Bölcskei</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Proc. IEEE International Symposium on Information Theory (ISIT), 2014</span>
+              
+              <span class="pub-pills"><a class="pill" href="https://arxiv.org/abs/1404.6818" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-53">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-53" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{heckel_subspace_2014,
+  title = {Subspace clustering of dimensionality-reduced data},
+  author = {Heckel, Reinhard and Tschannen, Michael and B{\&quot;o}lcskei, Helmut},
+  booktitle = {Proc. IEEE International Symposium on Information Theory (ISIT)},
+  pages = {2997--3001},
+  year = {2014},
+  month = {June},
+  url = {https://arxiv.org/abs/1404.6818}
+}</pre>
+            </div>
+          </li>
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/155169/eth-47901-01.pdf" target="_blank" rel="noopener noreferrer">Dimensionality reduction for sparse subspace clustering</a></div>
+            <div class="pub-authors"><span class="author-me">Michael Tschannen</span></div>
+            <div class="pub-meta">
+              <span class="pub-venue">MS thesis, ETH Zurich, 2014</span>
+              <span class="pub-award">ETH Medal &amp; SEW Eurodrive Foundation Graduate Award</span>
+              <span class="pub-pills"><a class="pill" href="https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/155169/eth-47901-01.pdf" target="_blank" rel="noopener noreferrer">PDF</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-54">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-54" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@article{tschannen2014dimensionality,
+  title = {Dimensionality reduction for sparse subspace clustering},
+  author = {Tschannen, Michael},
+  journal = {MS thesis, ETH Zurich},
+  year = {2014},
+  month = {March},
+  url = {https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/155169/eth-47901-01.pdf}
+}</pre>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="year-group" data-year="2013">
+        <h3 class="year-label">2013</h3>
+        <ul class="pub-list">
+          <li class="pub-item" data-selected="false">
+            <div class="pub-title"><a href="http://link.springer.com/chapter/10.1007/978-3-642-40811-3_65" target="_blank" rel="noopener noreferrer">A learning-based approach for fast and robust vessel tracking in long ultrasound sequences</a></div>
+            <div class="pub-authors">Valeria De Luca, <span class="author-me">Michael Tschannen</span>, Gábor Székely, Christine Tanner</div>
+            <div class="pub-meta">
+              <span class="pub-venue">Medical Image Computing and Computer-Assisted Intervention (MICCAI), 2013</span>
+              
+              <span class="pub-pills"><a class="pill" href="http://link.springer.com/chapter/10.1007/978-3-642-40811-3_65" target="_blank" rel="noopener noreferrer">Paper</a><button type="button" class="pill bibtex-toggle" aria-expanded="false" aria-controls="bib-55">BibTeX</button></span>
+            </div>
+            <div class="bibtex-box" id="bib-55" hidden>
+              <div class="bibtex-bar">
+                <span>BibTeX</span>
+                <button type="button" class="bibtex-copy">Copy</button>
+              </div>
+              <pre class="bibtex-pre">@inproceedings{deluca2013learning,
+  title = {A learning-based approach for fast and robust vessel tracking in long ultrasound sequences},
+  author = {De Luca, Valeria and Tschannen, Michael and Sz{\&#x27;e}kely, G{\&#x27;a}bor and Tanner, Christine},
+  booktitle = {Medical Image Computing and Computer-Assisted Intervention (MICCAI)},
+  pages = {518--525},
+  year = {2013},
+  month = {September},
+  url = {http://link.springer.com/chapter/10.1007/978-3-642-40811-3_65}
+}</pre>
+            </div>
+          </li>
+        </ul>
+      </div>
+      </section>
+    </main>
 
+    <footer class="footer">
+      <span>&copy; 2026 Michael Tschannen</span>
+      <span>Updated Dec 2026</span>
+    </footer>
   </div>
 
-</header>
-
-
-
-    <div class="page-content">
-      <div class="wrapper">
-        <div class="post">
-
-  <header class="post-header">
-    <h1 class="post-title">Michael Tschannen</h1>
-    <h5 class="post-description"></h5>
-  </header>
-
-  <article class="post-content Michael Tschannen clearfix">
-
-  <div class="profile col one left">
-
-      <img class="one" src="https://mitscha.github.io/assets/img/michael.jpg">
-
-
-      <div class="contacticon center social">
-    <!-- <a href="mailto:"><i class="fas fa-envelope"></i></a> -->
-
-    &nbsp;&nbsp;<a href="https://scholar.google.com/citations?user=TSj_8nYAAAAJ" target="_blank" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-    <a href="https://github.com/mitscha" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>&nbsp;
-    <a href="https://www.linkedin.com/in/michael-tschannen-31119094" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>&nbsp;
-    <a href="https://twitter.com/mtschannen" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
-
-
-
-</div>
-
-
-  </div>
-
-
-<p>I’m a Research Scientist at <a href="https://deepmind.google/">Google DeepMind</a> Zurich
-(formerly Google Brain) broadly interested in multimodal learning for understanding and generation tasks.</p>
-
-<p>Before that I was working on computer vision R&amp;D at <a href="https://machinelearning.apple.com/">Apple</a> Zurich for two years, and spent a year as a
-postdoc at <a href="https://research.google/">Google Research</a> Zurich
-(Brain Team) exploring topics in
-unsupervised representation learning, generative models, and neural compression.
-I completed my PhD at <a href="https://ethz.ch">ETH Zurich</a> under the supervision of
-<a href="https://www.mins.ee.ethz.ch/people/show/boelcskei">Helmut Bölcskei</a> in late 2018.
-Prior to that I obtained a MSc (with distinction) from <a href="https://ethz.ch">ETH Zurich</a>
-and a BSc from <a href="https://www.epfl.ch">EPFL</a>, both in Electrical Engineering and
-Information Technology. In fall 2017, I interned at
-<a href="https://aws.amazon.com/ai/">Amazon AI</a> in Palo Alto, CA, and in fall 2018 I was
-a part-time research consultant working with <a href="https://research.google/">Google Research</a> Zurich
-(Brain Team).</p>
-
-<p>Contact: mi.&lt;last name&gt;&lt;at&gt;gmail.com</p>
-
-
-  </article>
-
-
-    <div class="news">
-  <h2 id="news">News</h2>
-
-    <table>
-
-
-      <tr>
-        <td class="date">May 4, 2024</td>
-        <td class="announcement">
-
-            Check out recent code releases for GIVT (<a href="https://github.com/google-research/big_vision/blob/main/big_vision/configs/proj/givt/README.md">link</a>) and CapPa (<a href="https://github.com/google-research/big_vision/blob/main/big_vision/configs/proj/cappa/README.md">link</a>), and recent talks on CLIPPO (<a href="https://www.youtube.com/watch?v=rUwY4IvfLmQ">link</a>) and CapPa (<a href="https://neurips.cc/virtual/2023/oral/73871">link</a>).
-
-
-        </td>
-      </tr>
-
-      <tr>
-        <td class="date">Aug 15, 2022</td>
-        <td class="announcement">
-
-            I re-joined Google.
-
-
-        </td>
-      </tr>
-
-      <tr>
-        <td class="date">Oct 10, 2020</td>
-        <td class="announcement">
-
-            <a href="https://arxiv.org/abs/2006.09965">HiFiC</a> brings generative image compression
-to the next level! Check out the <a href="https://hific.github.io/">demo page</a> and the
-<a href="https://news.ycombinator.com/item?id=23652753">Hacker News Thread</a>.
-
-
-        </td>
-      </tr>
-
-      <tr>
-        <td class="date">Mar 24, 2020</td>
-        <td class="announcement">
-
-            <a href="https://arxiv.org/abs/1912.02783">Two</a> <a href="https://arxiv.org/abs/2003.10184">papers</a> accepted for presentation at CVPR 2020!
-
-
-        </td>
-      </tr>
-
-      <tr>
-        <td class="date">Jan 25, 2020</td>
-        <td class="announcement">
-
-            I’m happy to announce that I obtained the <a href="https://ethz.ch/en/the-eth-zurich/education/awards/eth-medal.html">ETH Medal</a> (outstanding thesis award) for my <a href="https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/322751/eth-25498.pdf">PhD thesis</a>!
-
-
-        </td>
-      </tr>
-
-    </table>
-
-</div>
-
-
-
-
-    <div class="publications">
-<h2 id="pubs">Publications</h2>
-<p><font size="2" color=#aaa>*denotes equal contribution. See <a herf="https://scholar.google.com/citations?hl=de&user=TSj_8nYAAAAJ&view_op=list_works&sortby=pubdate">Google Scholar</a> for a potentially more up-to-date list.</font></p>
-
-
-  <h3 class="year">2024</h3>
-  <ol class="bibliography"><li>
-
-<div id="wan2024locca">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/2403.19596" target="_blank">LocCa: Visual Pretraining with Location-aware Captioners</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Bo Wan,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Yongqin Xian,
-
-
-
-
-
-
-
-
-
-
-                Filip Pavetic,
-
-
-
-
-
-
-
-
-
-
-                Ibrahim Alabdulmohsin,
-
-
-
-
-
-
-
-
-
-
-                Xiao Wang,
-
-
-
-
-
-
-
-
-
-
-                André Susano Pinto,
-
-
-
-
-
-
-
-
-
-
-                Andreas Steiner,
-
-
-
-
-
-
-
-
-
-
-                Lucas Beyer,
-
-
-
-
-
-
-
-
-
-
-                and Xiaohua Zhai
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>arXiv:2403.19596,</em>
-
-
-      2024
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="chen2024pali">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/2305.18565" target="_blank">PaLI-X: On scaling up a multilingual vision and language model</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Xi Chen,
-
-
-
-
-
-
-
-
-
-
-                Josip Djolonga,
-
-
-
-
-
-
-
-
-
-
-                Piotr Padlewski,
-
-
-
-
-
-
-
-
-
-
-                Basil Mustafa,
-
-
-
-
-
-
-
-
-
-
-                Soravit Changpinyo,
-
-
-
-
-
-
-
-
-
-
-                Jialin Wu,
-
-
-
-
-
-
-
-
-
-
-                Carlos Riquelme Ruiz,
-
-
-
-
-
-
-
-
-
-
-                Sebastian Goodman,
-
-
-
-
-
-
-
-
-
-
-                Xiao Wang,
-
-
-
-
-
-
-
-
-
-
-                Yi Tay,
-
-
-
-
-
-
-
-
-
-
-                Siamak Shakeri,
-
-
-
-
-
-
-
-
-
-
-                Mostafa Dehghani,
-
-
-
-
-
-
-
-
-
-
-                Daniel Salz,
-
-
-
-
-
-
-
-
-
-
-                Mario Lucic,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Arsha Nagrani,
-
-
-
-
-
-
-
-
-
-
-                Hexiang Hu,
-
-
-
-
-
-
-
-
-
-
-                Mandar Joshi,
-
-
-
-
-
-
-
-
-
-
-                Bo Pang,
-
-
-
-
-
-
-
-
-
-
-                Ceslee Montgomery,
-
-
-
-
-
-
-
-
-
-
-                Paulina Pietrzyk,
-
-
-
-
-
-
-
-
-
-
-                Marvin Ritter,
-
-
-
-
-
-
-
-
-
-
-                A. J. Piergiovanni,
-
-
-
-
-
-
-
-
-
-
-                Matthias Minderer,
-
-
-
-
-
-
-
-
-
-
-                Filip Pavetic,
-
-
-
-
-
-
-
-
-
-
-                Austin Waters,
-
-
-
-
-
-
-
-
-
-
-                Gang Li,
-
-
-
-
-
-
-
-
-
-
-                Ibrahim Alabdulmohsin,
-
-
-
-
-
-
-
-
-
-
-                Lucas Beyer,
-
-
-
-
-
-
-
-
-
-
-                Julien Amelot,
-
-
-
-
-
-
-
-
-
-
-                Kenton Lee,
-
-
-
-
-
-
-
-
-
-
-                Andreas Peter Steiner,
-
-
-
-
-
-
-
-
-
-
-                Yang Li,
-
-
-
-
-
-
-
-
-
-
-                Daniel Keysers,
-
-
-
-
-
-
-
-
-
-
-                Anurag Arnab,
-
-
-
-
-
-
-
-
-
-
-                Yuanzhong Xu,
-
-
-
-
-
-
-
-
-
-
-                Keran Rong,
-
-
-
-
-
-
-
-
-
-
-                Alexander Kolesnikov,
-
-
-
-
-
-
-
-
-
-
-                Mojtaba Seyedhosseini,
-
-
-
-
-
-
-
-
-
-
-                Anelia Angelova,
-
-
-
-
-
-
-
-
-
-
-                Xiaohua Zhai,
-
-
-
-
-
-
-
-
-
-
-                Neil Houlsby,
-
-
-
-
-
-
-
-
-
-
-                and Radu Soricut
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR),</em>
-
-
-      2024
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="mentzer2023finite">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/2309.15505" target="_blank">Finite scalar quantization: VQ-VAE made simple</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Fabian Mentzer,
-
-
-
-
-
-
-
-
-
-
-                David Minnen,
-
-
-
-
-
-
-
-
-
-
-                Eirikur Agustsson,
-
-
-
-
-
-
-
-
-
-              and <em>Michael Tschannen</em>
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. International Conference on Learning Representations (ICLR),</em>
-
-
-      2024
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-    <a href="https://github.com/google-research/google-research/tree/master/fsq">[colab]</a>
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="stanic2024towards">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/2401.01974" target="_blank">Towards truly zero-shot compositional visual reasoning with LLMs as programmers</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Aleksandar Stanić,
-
-
-
-
-
-
-
-
-
-
-                Sergi Caelles,
-
-
-
-
-
-
-
-
-
-              and <em>Michael Tschannen</em>
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>Transactions on Machine Learning Research (TMLR),</em>
-
-
-      2024
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li></ol>
-
-  <h3 class="year">2023</h3>
-  <ol class="bibliography"><li>
-
-<div id="tschannen2023givt">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/2312.02116" target="_blank">GIVT: Generative Infinite-Vocabulary Transformers</a></span>
-
-    <span class="author">
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Cian Eastwood,
-
-
-
-
-
-
-
-
-
-
-                and Fabian Mentzer
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>arXiv:2312.02116,</em>
-
-
-      2023
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-
-	<a href="https://github.com/google-research/big_vision/blob/main/big_vision/configs/proj/givt/README.md">[code]</a>
-	<a href="https://colab.research.google.com/github/google-research/big_vision/blob/main/big_vision/configs/proj/givt/givt_demo_colab.ipynb">[colab]</a>
-
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="tschannen2024image">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/2306.07915" target="_blank">Image captioners are scalable vision learners too</a></span>
-
-    <span class="author">
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Manoj Kumar,
-
-
-
-
-
-
-
-
-
-
-                Andreas Steiner,
-
-
-
-
-
-
-
-
-
-
-                Xiaohua Zhai,
-
-
-
-
-
-
-
-
-
-
-                Neil Houlsby,
-
-
-
-
-
-
-
-
-
-
-                and Lucas Beyer
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Advances in Neural Information Processing Systems (NeurIPS),</em>
-
-
-      2023
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-
-	oral presentation
-	<a href="https://neurips.cc/virtual/2023/oral/73871">[talk]</a>
-	<a href="https://github.com/google-research/big_vision/blob/main/big_vision/configs/proj/cappa/README.md">[code]</a>
-
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="mentzer2023m2t">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/2304.07313" target="_blank">M2T: Masking transformers twice for faster decoding</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Fabian Mentzer,
-
-
-
-
-
-
-
-
-
-
-                Eirikur Agustson,
-
-
-
-
-
-
-
-
-
-              and <em>Michael Tschannen</em>
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. IEEE International Conference on Computer Vision (ICCV),</em>
-
-
-      2023
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="dehghani2023scaling">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/2302.05442" target="_blank">Scaling vision transformers to 22 billion parameters</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Mostafa Dehghani,
-
-
-
-
-
-
-
-
-
-
-                Josip Djolonga,
-
-
-
-
-
-
-
-
-
-
-                Basil Mustafa,
-
-
-
-
-
-
-
-
-
-
-                Piotr Padlewski,
-
-
-
-
-
-
-
-
-
-
-                Jonathan Heek,
-
-
-
-
-
-
-
-
-
-
-                Justin Gilmer,
-
-
-
-
-
-
-
-
-
-
-                Andreas Peter Steiner,
-
-
-
-
-
-
-
-
-
-
-                Mathilde Caron,
-
-
-
-
-
-
-
-
-
-
-                Robert Geirhos,
-
-
-
-
-
-
-
-
-
-
-                Ibrahim Alabdulmohsin,
-
-
-
-
-
-
-
-
-
-
-                Rodolphe Jenatton,
-
-
-
-
-
-
-
-
-
-
-                Lucas Beyer,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Anurag Arnab,
-
-
-
-
-
-
-
-
-
-
-                Xiao Wang,
-
-
-
-
-
-
-
-
-
-
-                Carlos Riquelme Ruiz,
-
-
-
-
-
-
-
-
-
-
-                Matthias Minderer,
-
-
-
-
-
-
-
-
-
-
-                Joan Puigcerver,
-
-
-
-
-
-
-
-
-
-
-                Utku Evci,
-
-
-
-
-
-
-
-
-
-
-                Manoj Kumar,
-
-
-
-
-
-
-
-
-
-
-                Sjoerd Steenkiste,
-
-
-
-
-
-
-
-
-
-
-                Gamaleldin Fathy Elsayed,
-
-
-
-
-
-
-
-
-
-
-                Aravindh Mahendran,
-
-
-
-
-
-
-
-
-
-
-                Fisher Yu,
-
-
-
-
-
-
-
-
-
-
-                Avital Oliver,
-
-
-
-
-
-
-
-
-
-
-                Fantine Huot,
-
-
-
-
-
-
-
-
-
-
-                Jasmijn Bastings,
-
-
-
-
-
-
-
-
-
-
-                Mark Collier,
-
-
-
-
-
-
-
-
-
-
-                Alexey A. Gritsenko,
-
-
-
-
-
-
-
-
-
-
-                Vighnesh Birodkar,
-
-
-
-
-
-
-
-
-
-
-                Cristina Nader Vasconcelos,
-
-
-
-
-
-
-
-
-
-
-                Yi Tay,
-
-
-
-
-
-
-
-
-
-
-                Thomas Mensink,
-
-
-
-
-
-
-
-
-
-
-                Alexander Kolesnikov,
-
-
-
-
-
-
-
-
-
-
-                Filip Pavetic,
-
-
-
-
-
-
-
-
-
-
-                Dustin Tran,
-
-
-
-
-
-
-
-
-
-
-                Thomas Kipf,
-
-
-
-
-
-
-
-
-
-
-                Mario Lucic,
-
-
-
-
-
-
-
-
-
-
-                Xiaohua Zhai,
-
-
-
-
-
-
-
-
-
-
-                Daniel Keysers,
-
-
-
-
-
-
-
-
-
-
-                Jeremiah J. Harmsen,
-
-
-
-
-
-
-
-
-
-
-                and Neil Houlsby
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. International Conference on Machine Learning (ICML),</em>
-
-
-      2023
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="tschannen2022image">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/2212.08045" target="_blank">CLIPPO: Image-and-Language Understanding from Pixels Only</a></span>
-
-    <span class="author">
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Basil Mustafa,
-
-
-
-
-
-
-
-
-
-
-                and Neil Houlsby
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR),</em>
-
-
-      2023
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-
-	<a href="https://github.com/google-research/big_vision/blob/main/big_vision/configs/proj/clippo/README.md">[code]</a>
-	<a href="https://colab.research.google.com/github/google-research/big_vision/blob/main/big_vision/configs/proj/clippo/clippo_colab.ipynb">[colab]</a>
-	<a href="https://www.youtube.com/watch?v=rUwY4IvfLmQ">[talk]</a>
-
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="beyer2022flexivit">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/2212.08013" target="_blank">FlexiViT: One Model for All Patch Sizes</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Lucas Beyer,
-
-
-
-
-
-
-
-
-
-
-                Pavel Izmailov,
-
-
-
-
-
-
-
-
-
-
-                Alexander Kolesnikov,
-
-
-
-
-
-
-
-
-
-
-                Mathilde Caron,
-
-
-
-
-
-
-
-
-
-
-                Simon Kornblith,
-
-
-
-
-
-
-
-
-
-
-                Xiaohua Zhai,
-
-
-
-
-
-
-
-
-
-
-                Matthias Minderer,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Ibrahim Alabdulmohsin,
-
-
-
-
-
-
-
-
-
-
-                and Filip Pavetic
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR),</em>
-
-
-      2023
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-    <a href="https://github.com/google-research/big_vision/blob/main/big_vision/configs/proj/flexivit/README.md">[code]</a>
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li></ol>
-
-  <h3 class="year">2022</h3>
-  <ol class="bibliography"><li>
-
-<div id="volokitin2022neural">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/2203.15401" target="_blank">Neural Face Video Compression using Multiple Views</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Anna Volokitin,
-
-
-
-
-
-
-
-
-
-
-                Stefan Brugger,
-
-
-
-
-
-
-
-
-
-
-                Ali Benlalah,
-
-
-
-
-
-
-
-
-
-
-                Sebastian Martin,
-
-
-
-
-
-
-
-
-
-
-                Brian Amberg,
-
-
-
-
-
-
-
-
-
-              and <em>Michael Tschannen</em>
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. IEEE Conf. on Computer Vision and Pattern Recognition Workshops (CVPRW),</em>
-
-
-      2022
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-    Workshop and Challenge on Learned Image Compression (CLIC) Best Student Paper Award
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li></ol>
-
-  <h3 class="year">2021</h3>
-  <ol class="bibliography"><li>
-
-<div id="djolonga2020robustness">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/2007.08558" target="_blank">On Robustness and Transferability of Convolutional Neural Networks</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Josip Djolonga*,
-
-
-
-
-
-
-
-
-
-
-                Jessica Yung*,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen*</em>,
-
-
-
-
-
-
-
-
-
-                Rob Romijnders,
-
-
-
-
-
-
-
-
-
-
-                Lucas Beyer,
-
-
-
-
-
-
-
-
-
-
-                Alexander Kolesnikov,
-
-
-
-
-
-
-
-
-
-
-                Joan Puigcerver,
-
-
-
-
-
-
-
-
-
-
-                Matthias Minderer,
-
-
-
-
-
-
-
-
-
-
-                Alexander D’Amour,
-
-
-
-
-
-
-
-
-
-
-                Dan Moldovan,
-
-
-
-
-
-
-
-
-
-
-                Sylvan Gelly,
-
-
-
-
-
-
-
-
-
-
-                Neil Houlsby,
-
-
-
-
-
-
-
-
-
-
-                Xiaohua Zhai,
-
-
-
-
-
-
-
-
-
-
-                and Mario Lucic
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR),</em>
-
-
-      2021
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="romijnders2020representation">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/2010.02808" target="_blank">Representation learning from videos in-the-wild: An object-centric approach</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Rob Romijnders,
-
-
-
-
-
-
-
-
-
-
-                Aravindh Mahendran,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Josip Djolonga,
-
-
-
-
-
-
-
-
-
-
-                Marvin Ritter,
-
-
-
-
-
-
-
-
-
-
-                Neil Houlsby,
-
-
-
-
-
-
-
-
-
-
-                and Mario Lucic
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. IEEE Winter Conference on Applications of Computer Vision (WACV),</em>
-
-
-      2021
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li></ol>
-
-  <h3 class="year">2020</h3>
-  <ol class="bibliography"><li>
-
-<div id="mentzer2020high">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/2006.09965" target="_blank">High-Fidelity Generative Image Compression</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Fabian Mentzer,
-
-
-
-
-
-
-
-
-
-
-                George Toderici,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                and Eirikur Agustsson
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Advances in Neural Information Processing Systems (NeurIPS),</em>
-
-
-      2020
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-    oral presentation
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="minderer2020automatic">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/2002.08822" target="_blank">Automatic shortcut removal for self-supervised representation learning</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Matthias Minderer,
-
-
-
-
-
-
-
-
-
-
-                Olivier Bachem,
-
-
-
-
-
-
-
-
-
-
-                Neil Houlsby,
-
-
-
-
-
-
-
-
-
-              and <em>Michael Tschannen</em>
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. International Conference on Machine Learning (ICML),</em>
-
-
-      2020
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="locatello2020weaklysupervised">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/2002.02886" target="_blank">Weakly-supervised disentanglement without compromises</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Francesco Locatello,
-
-
-
-
-
-
-
-
-
-
-                Ben Poole,
-
-
-
-
-
-
-
-
-
-
-                Gunnar Rätsch,
-
-
-
-
-
-
-
-
-
-
-                Bernhard Schölkopf,
-
-
-
-
-
-
-
-
-
-
-                Olivier Bachem,
-
-
-
-
-
-
-
-
-
-              and <em>Michael Tschannen</em>
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. International Conference on Machine Learning (ICML),</em>
-
-
-      2020
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="tschannen2019self">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1912.02783" target="_blank">Self-supervised learning of video-induced visual invariances</a></span>
-
-    <span class="author">
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Josip Djolonga,
-
-
-
-
-
-
-
-
-
-
-                Marvin Ritter,
-
-
-
-
-
-
-
-
-
-
-                Aravindh Mahendran,
-
-
-
-
-
-
-
-
-
-
-                Xiaohua Zhai,
-
-
-
-
-
-
-
-
-
-
-                Neil Houlsby,
-
-
-
-
-
-
-
-
-
-
-                Sylvain Gelly,
-
-
-
-
-
-
-
-
-
-
-                and Mario Lucic
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR),</em>
-
-
-      2020
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="mentzer2020learning">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/2003.10184" target="_blank">Learning better lossless image compression using lossy compression</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Fabian Mentzer,
-
-
-
-
-
-
-
-
-
-
-                Luc Van Gool,
-
-
-
-
-
-
-
-
-
-              and <em>Michael Tschannen</em>
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR),</em>
-
-
-      2020
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="tschannen2018mutual">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1907.13625" target="_blank">On mutual information maximization for representation learning</a></span>
-
-    <span class="author">
-
-
-
-
-
-              <em>Michael Tschannen*</em>,
-
-
-
-
-
-
-
-
-
-                Josip Djolonga*,
-
-
-
-
-
-
-
-
-
-
-                Paul K. Rubenstein,
-
-
-
-
-
-
-
-
-
-
-                Sylvain Gelly,
-
-
-
-
-
-
-
-
-
-
-                and Mario Lucic
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. International Conference on Learning Representations (ICLR),</em>
-
-
-      2020
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="locatello2019disentangling">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1905.01258" target="_blank">Disentangling factors of variation using few labels</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Francesco Locatello,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Stefan Bauer,
-
-
-
-
-
-
-
-
-
-
-                Gunnar Rätsch,
-
-
-
-
-
-
-
-
-
-
-                Bernhard Schölkopf,
-
-
-
-
-
-
-
-
-
-
-                and Olivier Bachem
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. International Conference on Learning Representations (ICLR),</em>
-
-
-      2020
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li></ol>
-
-  <h3 class="year">2019</h3>
-  <ol class="bibliography"><li>
-
-<div id="azadi2019semantic">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1911.11357" target="_blank">Semantic bottleneck scene generation</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Samaneh Azadi,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Eric Tzeng,
-
-
-
-
-
-
-
-
-
-
-                Sylvain Gelly,
-
-
-
-
-
-
-
-
-
-
-                Trevor Darrell,
-
-
-
-
-
-
-
-
-
-
-                and Mario Lucic
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>arXiv:1911.11357,</em>
-
-
-      2019
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="zhai2019visual">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1910.04867" target="_blank">The visual task adaptation benchmark</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Xiaohua Zhai,
-
-
-
-
-
-
-
-
-
-
-                Joan Puigcerver,
-
-
-
-
-
-
-
-
-
-
-                Alexander Kolesnikov,
-
-
-
-
-
-
-
-
-
-
-                Pierre Ruyssen,
-
-
-
-
-
-
-
-
-
-
-                Carlos Riquelme,
-
-
-
-
-
-
-
-
-
-
-                Mario Lucic,
-
-
-
-
-
-
-
-
-
-
-                Josip Djolonga,
-
-
-
-
-
-
-
-
-
-
-                Andre Susano Pinto,
-
-
-
-
-
-
-
-
-
-
-                Maxim Neumann,
-
-
-
-
-
-
-
-
-
-
-                Alexey Dosovitskiy,
-
-
-
-
-
-
-
-
-
-
-                Lucas Beyer,
-
-
-
-
-
-
-
-
-
-
-                Olivier Bachem,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Marcin Michalski,
-
-
-
-
-
-
-
-
-
-
-                Olivier Bousquet,
-
-
-
-
-
-
-
-
-
-
-                Sylvain Gelly,
-
-
-
-
-
-
-
-
-
-
-                and Neil Houlsby
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>arXiv:1910.04867,</em>
-
-
-      2019
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="agustsson2018generative">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1804.02958" target="_blank">Generative adversarial networks for extreme learned image compression</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Eirikur Agustsson*,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen*</em>,
-
-
-
-
-
-
-
-
-
-                Fabian Mentzer*,
-
-
-
-
-
-
-
-
-
-
-                Radu Timofte,
-
-
-
-
-
-
-
-
-
-
-                and Luc Van Gool
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. IEEE International Conference on Computer Vision (ICCV),</em>
-
-
-      2019
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="mentzer2018practical">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1811.12817" target="_blank">Practical full resolution learned lossless image compression</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Fabian Mentzer,
-
-
-
-
-
-
-
-
-
-
-                Eirikur Agustsson,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Radu Timofte,
-
-
-
-
-
-
-
-
-
-
-                and Luc Van Gool
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR),</em>
-
-
-      2019
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-    oral presentation
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="lucic2019high">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1903.02271" target="_blank">High-fidelity image generation with fewer labels</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Mario Lucic*,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen*</em>,
-
-
-
-
-
-
-
-
-
-                Marvin Ritter*,
-
-
-
-
-
-
-
-
-
-
-                Xiaohua Zhai,
-
-
-
-
-
-
-
-
-
-
-                Olivier Bachem,
-
-
-
-
-
-
-
-
-
-
-                and Sylvain Gelly
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. International Conference on Machine Learning (ICML),</em>
-
-
-      2019
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li></ol>
-
-  <h3 class="year">2018</h3>
-  <ol class="bibliography"><li>
-
-<div id="tschannen2016noisy">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1612.03450" target="_blank">Noisy subspace clustering via matching pursuits</a></span>
-
-    <span class="author">
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                and Helmut Bölcskei
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>IEEE Transactions on Information Theory,</em>
-
-
-      2018
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="tschannen2018deep">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1805.11057" target="_blank">Deep generative models for distribution-preserving lossy compression</a></span>
-
-    <span class="author">
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Eirikur Agustsson,
-
-
-
-
-
-
-
-
-
-
-                and Mario Lucic
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Advances in Neural Information Processing Systems (NeurIPS),</em>
-
-
-      2018
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="tschannen2018recent">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1812.05069" target="_blank">Recent advances in autoencoder-based representation learning</a></span>
-
-    <span class="author">
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Olivier Bachem,
-
-
-
-
-
-
-
-
-
-
-                and Mario Lucic
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>Bayesian Deep Learning Workshop at NeurIPS 2018,</em>
-
-
-      2018
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="tschannen2017strassennets">
-
-
-    <span class="title"><a href="http://proceedings.mlr.press/v80/tschannen18a.html" target="_blank">StrassenNets: Deep learning with a multiplication budget</a></span>
-
-    <span class="author">
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Aran Khanna,
-
-
-
-
-
-
-
-
-
-
-                and Anima Anandkumar
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. International Conference on Machine Learning (ICML),</em>
-
-
-      2018
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-    long oral presentation
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="furlanello2018born">
-
-
-    <span class="title"><a href="http://proceedings.mlr.press/v80/furlanello18a.html" target="_blank">Born-again neural networks</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Tommaso Furlanello,
-
-
-
-
-
-
-
-
-
-
-                Zachary C. Lipton,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Laurent Itti,
-
-
-
-
-
-
-
-
-
-
-                and Anima Anandkumar
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. International Conference on Machine Learning (ICML),</em>
-
-
-      2018
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="mentzer2018conditional">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1801.04260" target="_blank">Conditional probability models for deep image compression</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Fabian Mentzer,
-
-
-
-
-
-
-
-
-
-
-                Eirikur Agustsson,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Radu Timofte,
-
-
-
-
-
-
-
-
-
-
-                and Luc Van Gool
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR),</em>
-
-
-      2018
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="torfason2018towards">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1803.06131" target="_blank">Towards image understanding from deep compression without decoding</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Róbert Torfason,
-
-
-
-
-
-
-
-
-
-
-                Fabian Mentzer,
-
-
-
-
-
-
-
-
-
-
-                Eirikur Agustsson,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Radu Timofte,
-
-
-
-
-
-
-
-
-
-
-                and Luc Van Gool
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. International Conference on Learning Representations (ICLR),</em>
-
-
-      2018
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="tschannen2018unsupervised">
-
-
-    <span class="title"><a href="https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/322751/eth-25498.pdf" target="_blank">Unsupervised learning: Model-based clustering and learned compression</a></span>
-
-    <span class="author">
-
-
-
-
-            <em>Michael Tschannen</em>
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>PhD thesis, ETH Zurich,</em>
-
-
-      2018
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-    ETH Medal (outstanding thesis award)
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li></ol>
-
-  <h3 class="year">2017</h3>
-  <ol class="bibliography"><li>
-
-<div id="tschannen2016robust">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1612.01103" target="_blank">Robust nonparametric nearest neighbor random process clustering</a></span>
-
-    <span class="author">
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                and Helmut Bölcskei
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>IEEE Transactions on Signal Processing,</em>
-
-
-      2017
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="heckel2015dimensionality">
-
-
-    <span class="title"><a href="https://academic.oup.com/imaiai/article/6/3/246/3070510" target="_blank">Dimensionality-reduced subspace clustering</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Reinhard Heckel,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                and Helmut Bölcskei
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>Information and Inference: A Journal of the IMA,</em>
-
-
-      2017
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="locatello2017unified">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1702.06457" target="_blank">A unified optimization view on generalized matching pursuit and Frank-Wolfe</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Francesco Locatello,
-
-
-
-
-
-
-
-
-
-
-                Rajiv Khanna*,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen*</em>,
-
-
-
-
-
-
-
-
-
-                and Martin Jaggi
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. International Conference on Artificial Intelligence and Statistics (AISTATS),</em>
-
-
-      2017
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="locatello2017greedy">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1705.11041" target="_blank">Greedy algorithms for cone constrained optimization with convergence guarantees</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Francesco Locatello,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Gunnar Rätsch,
-
-
-
-
-
-
-
-
-
-
-                and Martin Jaggi
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Advances in Neural Information Processing Systems (NIPS),</em>
-
-
-      2017
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="agustsson2017soft">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1704.00648" target="_blank">Soft-to-hard vector quantization for end-to-end learning compressible representations</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Eirikur Agustsson,
-
-
-
-
-
-
-
-
-
-
-                Fabian Mentzer,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Lukas Cavigelli,
-
-
-
-
-
-
-
-
-
-
-                Radu Timofte,
-
-
-
-
-
-
-
-
-
-
-                Luca Benini,
-
-
-
-
-
-
-
-
-
-
-                and Luc Van Gool
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Advances in Neural Information Processing Systems (NIPS),</em>
-
-
-      2017
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="zihlmann2017convolutional">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1710.06122" target="_blank">Convolutional recurrent neural networks for electrocardiogram classification</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Martin Zihlmann,
-
-
-
-
-
-
-
-
-
-
-                Dmytro Perekrestenko,
-
-
-
-
-
-
-
-
-
-              and <em>Michael Tschannen</em>
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. Computing in Cardiology (CinC),</em>
-
-
-      2017
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-    5th place in the PhysioNet/CinC Challenge 2017
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="tschannen2016deep">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1609.07916" target="_blank">Deep structured features for semantic segmentation</a></span>
-
-    <span class="author">
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Lukas Cavigelli,
-
-
-
-
-
-
-
-
-
-
-                Fabian Mentzer,
-
-
-
-
-
-
-
-
-
-
-                Thomas Wiatowski,
-
-
-
-
-
-
-
-
-
-
-                and Luca Benini
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. European Signal Processing Conference (EUSIPCO),</em>
-
-
-      2017
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li></ol>
-
-  <h3 class="year">2016</h3>
-  <ol class="bibliography"><li>
-
-<div id="wiatowski2016discrete">
-
-
-    <span class="title"><a href="http://jmlr.org/proceedings/papers/v48/wiatowski16.html" target="_blank">Discrete deep feature extraction: A theory and new architectures</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Thomas Wiatowski,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Aleksandar Stanić,
-
-
-
-
-
-
-
-
-
-
-                Philipp Grohs,
-
-
-
-
-
-
-
-
-
-
-                and Helmut Bölcskei
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. International Conference on Machine Learning (ICML),</em>
-
-
-      2016
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="tschannen2016heart">
-
-
-    <span class="title"><a href="http://www.cinc.org/archives/2016/pdf/162-186.pdf" target="_blank">Heart sound classification using deep structured features</a></span>
-
-    <span class="author">
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Thomas Kramer,
-
-
-
-
-
-
-
-
-
-
-                Gian Marti,
-
-
-
-
-
-
-
-
-
-
-                Matthias Heinzmann,
-
-
-
-
-
-
-
-
-
-
-                and Thomas Wiatowski
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. Computing in Cardiology (CinC),</em>
-
-
-      2016
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="tschannen2015regression">
-
-
-    <span class="title"><a href="http://www.sciencedirect.com/science/article/pii/S1361841516000232" target="_blank">Regression forest-based automatic estimation of the articular margin plane for shoulder prosthesis planning</a></span>
-
-    <span class="author">
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Lazaros Vlachopoulos,
-
-
-
-
-
-
-
-
-
-
-                Christian Gerber,
-
-
-
-
-
-
-
-
-
-
-                Gábor Székely,
-
-
-
-
-
-
-
-
-
-
-                and Philipp Fürnstahl
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>Medical Image Analysis,</em>
-
-
-      2016
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li></ol>
-
-  <h3 class="year">2015</h3>
-  <ol class="bibliography"><li>
-
-<div id="tschannen2015nonparametric">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1504.05059" target="_blank">Nonparametric nearest neighbor random process clustering</a></span>
-
-    <span class="author">
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                and Helmut Bölcskei
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. IEEE International Symposium on Information Theory (ISIT),</em>
-
-
-      2015
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li></ol>
-
-  <h3 class="year">2014</h3>
-  <ol class="bibliography"><li>
-
-<div id="heckel_subspace_2014">
-
-
-    <span class="title"><a href="https://arxiv.org/abs/1404.6818" target="_blank">Subspace clustering of dimensionality-reduced data</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Reinhard Heckel,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                and Helmut Bölcskei
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Proc. IEEE International Symposium on Information Theory (ISIT),</em>
-
-
-      2014
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li>
-<li>
-
-<div id="tschannen2014dimensionality">
-
-
-    <span class="title"><a href="https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/155169/eth-47901-01.pdf" target="_blank">Dimensionality reduction for sparse subspace clustering</a></span>
-
-    <span class="author">
-
-
-
-
-            <em>Michael Tschannen</em>
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>MS thesis, ETH Zurich,</em>
-
-
-      2014
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-    ETH Medal (outstanding thesis award) and the SEW Eurodrive Foundation Graduate Award
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li></ol>
-
-  <h3 class="year">2013</h3>
-  <ol class="bibliography"><li>
-
-<div id="deluca2013learning">
-
-
-    <span class="title"><a href="http://link.springer.com/chapter/10.1007/978-3-642-40811-3_65" target="_blank">A learning-based approach for fast and robust vessel tracking in long ultrasound sequences</a></span>
-
-    <span class="author">
-
-
-
-
-
-
-                Valeria De Luca,
-
-
-
-
-
-
-
-
-
-              <em>Michael Tschannen</em>,
-
-
-
-
-
-
-
-
-
-                Gábor Székely,
-
-
-
-
-
-
-
-
-
-
-                and Christine Tanner
-
-
-
-
-
-    </span>
-
-    <span class="periodical">
-
-      <em>In Medical Image Computing and Computer-Assisted Intervention (MICCAI),</em>
-
-
-      2013
-
-    </span>
-
-
-  <span class="links">
-
-
-
-
-
-
-
-
-  </span>
-  <span class="note">
-
-  </span>
-
-  <!-- Hidden abstract block -->
-
-</div>
-</li></ol>
-
-</div>
-
-
-
-</div>
-
-      </div>
-    </div>
-
-    <!-- Load jQuery -->
-<script src="//code.jquery.com/jquery-1.12.4.min.js"></script>
-
-<!-- Load Common JS -->
-<script src="https://mitscha.github.io/assets/js/common.js"></script>
-
-
-
-
-
-<!-- Include custom icon fonts -->
-<link rel="stylesheet" href="https://mitscha.github.io/assets/css/fontawesome-all.min.css">
-<link rel="stylesheet" href="https://mitscha.github.io/assets/css/academicons.min.css">
-
-<!-- Google Analytics -->
-<script>
-(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-ga('create', '', 'auto');
-ga('send', 'pageview');
-</script>
-
-
-  </body>
-
+  <script src="assets/js/site.js" defer></script>
+</body>
 </html>

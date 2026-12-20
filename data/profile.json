@@ -1,0 +1,41 @@
+{
+  "name": "Michael Tschannen",
+  "title": "Michael Tschannen",
+  "subtitle": "Research Scientist · Google DeepMind, Zurich",
+  "description": "Personal website of Michael Tschannen, Research Scientist at Google DeepMind Zurich.",
+  "url": "https://mitscha.github.io",
+  "photo": "assets/img/michael.jpg",
+  "highlight_author": "Michael Tschannen",
+  "email_b64_rev": "bW9jLmxpYW1nQG5lbm5haGNzdC5pbQ==",
+  "bio_paragraphs": [
+    "I'm a researcher at Google DeepMind Zurich (formerly Google Brain) currently working on Gemini pretraining. My research background is in multimodal learning, computer vision, and generative models. I co-led the development of SigLIP 2 and Gemma 4 12B (aka encoder-free Gemma), and contributed to Gemini 2.5+, PaliGemma 1 & 2, PaLI-X and ViT-22B.",
+    "Before that I was working on computer vision R&D at Apple Zurich for two years, and spent a year as a postdoc at Google Research Zurich (Brain Team). I completed my PhD at ETH Zurich under the supervision of Prof. Helmut Bölcskei in late 2018. Prior to that I obtained a MSc (with distinction) from ETH Zurich and a BSc from EPFL, both in Electrical Engineering and Information Technology."
+  ],
+  "links": [
+    {
+      "label": "Scholar",
+      "icon": "scholar",
+      "url": "https://scholar.google.com/citations?user=TSj_8nYAAAAJ"
+    },
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/mitscha"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/michael-tschannen-31119094"
+    },
+    {
+      "label": "Bluesky",
+      "icon": "bluesky",
+      "url": "https://bsky.app/profile/mtschannen.bsky.social"
+    },
+    {
+      "label": "X",
+      "icon": "x",
+      "url": "https://x.com/mtschannen"
+    }
+  ]
+}
