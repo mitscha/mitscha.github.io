@@ -8,9 +8,11 @@ Requires only Python 3 standard library.
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import html
 import json
 import re
+import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -26,6 +28,7 @@ WEBSITE_ONLY_FIELDS = {
     "colab",
     "talk",
     "display_author",
+    "teaser",
 }
 
 MONTH_ORDER = {
@@ -297,6 +300,34 @@ def year_int(fields: dict[str, str]) -> int:
         return 0
 
 
+def file_hash(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+
+
+def webp_dimensions(path: Path) -> tuple[int, int] | None:
+    """Read (width, height) from a WebP file header using stdlib only."""
+    data = path.read_bytes()[:32]
+    if len(data) < 30 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        return None
+    chunk = data[12:16]
+    if chunk == b"VP8X" and len(data) >= 30:
+        w = 1 + int.from_bytes(data[24:27], "little")
+        h = 1 + int.from_bytes(data[27:30], "little")
+        return (w, h)
+    if chunk == b"VP8 " and len(data) >= 30:
+        w, h = struct.unpack("<HH", data[26:30])
+        return (w & 0x3FFF, h & 0x3FFF)
+    if chunk == b"VP8L" and len(data) >= 25:
+        bits = struct.unpack("<I", data[21:25])[0]
+        return ((bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1)
+    return None
+
+
+def fit_display_dims(w: int, h: int, max_w: int = 136, max_h: int = 92) -> tuple[int, int]:
+    scale = min(max_w / w, max_h / h, 1.0)
+    return (max(1, round(w * scale)), max(1, round(h * scale)))
+
+
 def render_pub_item(entry: dict, idx: int, highlight: str) -> str:
     fields = entry["fields"]
     title = decode_latex(fields.get("title", "Untitled"))
@@ -336,20 +367,54 @@ def render_pub_item(entry: dict, idx: int, highlight: str) -> str:
     )
     bibtex_str = html.escape(build_clean_bibtex(entry))
 
-    return f"""          <li class="pub-item" data-selected="{'true' if selected else 'false'}">
-            <div class="pub-title">{title_html}</div>
-            <div class="pub-authors">{authors_html}</div>
-            <div class="pub-meta">
-              <span class="pub-venue">{html.escape(venue_text)}</span>
-              {award_html}
-              <span class="pub-pills">{"".join(pills)}</span>
-            </div>
-            <div class="bibtex-box" id="{bib_id}" hidden>
-              <div class="bibtex-bar">
-                <span>BibTeX</span>
-                <button type="button" class="bibtex-copy">Copy</button>
+    teaser_rel = fields.get("teaser", "").strip()
+    if not teaser_rel:
+        auto_teaser = f"assets/teasers/{entry['key']}.webp"
+        if (ROOT / auto_teaser).exists():
+            teaser_rel = auto_teaser
+
+    if teaser_rel:
+        teaser_path = ROOT / teaser_rel
+        dims_attr = ""
+        ver_qs = ""
+        if teaser_path.exists():
+            dims = webp_dimensions(teaser_path)
+            if dims:
+                dw, dh = fit_display_dims(dims[0], dims[1], max_w=126, max_h=82)
+                dims_attr = f' width="{dw}" height="{dh}"'
+            ver_qs = f"?v={file_hash(teaser_path)}"
+        img_tag = (
+            f'<img class="pub-teaser" src="{html.escape(teaser_rel + ver_qs, quote=True)}" '
+            f'alt="Teaser figure from {html.escape(title, quote=True)}"'
+            f'{dims_attr} loading="lazy" decoding="async">'
+        )
+        teaser_html = (
+            f'            <a class="pub-teaser-wrap" href="{html.escape(url, quote=True)}" '
+            f'target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">{img_tag}</a>\n'
+            if url
+            else f'            <div class="pub-teaser-wrap">{img_tag}</div>\n'
+        )
+        item_cls = "pub-item"
+    else:
+        teaser_html = ""
+        item_cls = "pub-item no-teaser"
+
+    return f"""          <li class="{item_cls}" data-selected="{'true' if selected else 'false'}">
+{teaser_html}            <div class="pub-body">
+              <div class="pub-title">{title_html}</div>
+              <div class="pub-authors">{authors_html}</div>
+              <div class="pub-meta">
+                <span class="pub-venue">{html.escape(venue_text)}</span>
+                {award_html}
+                <span class="pub-pills">{"".join(pills)}</span>
               </div>
-              <pre class="bibtex-pre">{bibtex_str}</pre>
+              <div class="bibtex-box" id="{bib_id}" hidden>
+                <div class="bibtex-bar">
+                  <span>BibTeX</span>
+                  <button type="button" class="bibtex-copy">Copy</button>
+                </div>
+                <pre class="bibtex-pre">{bibtex_str}</pre>
+              </div>
             </div>
           </li>"""
 
@@ -427,6 +492,8 @@ def build() -> None:
 
     now = dt.date.today()
     updated_label = now.strftime("%b %Y")
+    css_ver = file_hash(ROOT / "assets/css/style.css")
+    js_ver = file_hash(ROOT / "assets/js/site.js")
 
     page_html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -435,7 +502,7 @@ def build() -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(profile["title"])}</title>
   <meta name="description" content="{html.escape(profile["description"])}">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v={css_ver}">
   <script>
     (function () {{
       var t = localStorage.getItem("theme");
@@ -500,7 +567,7 @@ def build() -> None:
     </footer>
   </div>
 
-  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/site.js?v={js_ver}" defer></script>
 </body>
 </html>
 """

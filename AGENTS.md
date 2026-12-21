@@ -6,7 +6,8 @@ Instructions for coding agents maintaining `mitscha.github.io`.
 Zero-dependency static site generated from clean data files using Python 3 standard library only:
 - `data/profile.json` — name, subtitle, bio paragraphs (Markdown `[label](url)` links supported), social links, and `email_b64_rev` (base64 of the reversed email string so the address never appears in plaintext in the repo or HTML).
 - `data/papers.bib` — master BibTeX bibliography.
-- `assets/css/style.css` — styling (Swiss Minimalist, light + dark mode).
+- `assets/teasers/<bibtex-key>.webp` — teaser pictures / model diagrams (`<=320×260` retina WebP) automatically matched by BibTeX key (optional `teaser = {path}` overrides).
+- `assets/css/style.css` — styling (Swiss Minimalist, light default + dark mode toggle).
 - `assets/js/site.js` — All/Selected filter, BibTeX drawer & copy, theme toggle, email copy.
 - `build.py` — reads `data/` and writes `index.html` at the repository root.
 
